@@ -1,15 +1,17 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.EmptyStackException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-public class MyStackTest {
+public class OpzzyStackTest {
 
-        private MyStack stack;
+        private OpzzyStack stack;
 
         @BeforeEach
         void setUp() {
-            stack = new MyStack(5);
+            stack = new OpzzyStack(5);
         }
 
         @Test
@@ -19,7 +21,7 @@ public class MyStackTest {
         }
 
         @Test
-        void testThatIfIadd_ItIncreasesNumberOfElements() {
+        void testThatIfIaddAnElement_ItIncreasesNumberOfElements_InTheStack() {
             assertTrue(stack.isEmpty());
             stack.push("First");
             stack.push("Second");
@@ -28,7 +30,7 @@ public class MyStackTest {
         }
 
         @Test
-        void testThatElement_CanBePopedOut(){
+        void testThatElementInThe_CanBePopedOut_FromTheLastElement() {
             assertTrue(stack.isEmpty());
             stack.push("Opzzy");
             stack.push("Dog");
@@ -50,6 +52,9 @@ public class MyStackTest {
             assertEquals(3, stack.numberOfElements());
             stack.peek();
             assertEquals("Semicolon", stack.getTopElements());
+            stack.pop();
+            stack.peek();
+            assertEquals("Friut", stack.getTopElements());
         }
 
         @Test
@@ -80,13 +85,14 @@ public class MyStackTest {
                 System.err.println(error.getMessage());
             }
         }
+
         @Test
         void testThatWhenIPoppedAEmptyStack_ItReturnAnError(){
                 assertTrue(stack.isEmpty());
                 try {
                     stack.pop();
                 }
-                catch (IllegalStateException error) {
+                catch (EmptyStackException error) {
                     System.err.println(error.getMessage());
                 }
         }
@@ -97,7 +103,7 @@ public class MyStackTest {
             try {
                 stack.peek();
             }
-            catch (IllegalStateException error) {
+            catch (EmptyStackException error) {
                 System.err.println(error.getMessage());
             }
 
@@ -132,13 +138,6 @@ public class MyStackTest {
                 System.err.println(error.getMessage());
             }
         }
-
-
-
-
-
-
-
 
 }
 

@@ -1,11 +1,13 @@
-public class MyStack {
+import java.util.EmptyStackException;
+
+public class OpzzyStack {
 
         private String[] elements;
         private int numberOfElements;
         private String topElement;
         private String searchedElement;
 
-        MyStack(int capacity) {
+        OpzzyStack(int capacity) {
             this.elements = new String[capacity];
             this.numberOfElements = 0;
         }
@@ -20,9 +22,8 @@ public class MyStack {
 
         void pop(){
             if (isEmpty()){
-                throw new IllegalStateException("Stack is empty");
+                throw new EmptyStackException();
             }
-
             elements[--numberOfElements] = null;
         }
 
@@ -32,9 +33,9 @@ public class MyStack {
 
         void peek(){
             if (isEmpty()){
-                throw new IllegalStateException("Stack is empty");
+                throw new EmptyStackException();
             }
-            topElement = elements[--numberOfElements];
+            topElement = elements[numberOfElements - 1];
         }
 
         void verification(int input){
