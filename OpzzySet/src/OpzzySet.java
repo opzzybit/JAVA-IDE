@@ -25,7 +25,7 @@ public class OpzzySet {
         }
     }
 
-    public void remove(int value) {
+    public void remove(int value){
         for (int index = 0; index < numberOfSets; index++) {
             if (set[index] == value) {
                 for (int moveElement = index; moveElement < numberOfSets -1; moveElement++) {
@@ -81,8 +81,8 @@ public class OpzzySet {
     public void clear() {
         for (int index = 0; index < numberOfSets; index++) {
             set[index] = 0;
-            numberOfSets--;
         }
+        numberOfSets = 0;
     }
 
     public boolean equals(int[] value){
@@ -94,7 +94,7 @@ public class OpzzySet {
         return false;
     }
 
-    public int setCode(){
+    public int hashCode(){
         int code = 0;
         for (int index = 0; index < numberOfSets; index++) {
             code += set[index];
@@ -147,6 +147,14 @@ public class OpzzySet {
         emptySet[4] = fifthValue;
 
         return emptySet;
+    }
+
+    public int[] copyOf(){
+        int[]  clone = new int[size];
+        for (int index = 0; index < size; index++) {
+            clone[index] = set[index];
+        }
+        return clone;
     }
 
 

@@ -161,7 +161,57 @@ public class OpzzySetTest{
     }
 
     @Test
-    public void testThatACollectionOfNumbers_CannotBeRemovedFromTheSet_AtOnce(){}
+    public void testThatElementThatIsNotFound_CannotBeRemovedFromTheSet_ItThrowsAnError(){
+        assertTrue(set.IsEmpty());
+        set.addAll(new int[] {23,54,34,89,90});
+        assertEquals(5, set.getNumberOfSets ());
+        try {
+            set.removeAll(new int[]{30, 14, 20});
+            assertEquals(2, set.getNumberOfSets());
+        }
+        catch(IllegalArgumentException error){
+            System.err.println(error.getMessage());
+        }
+    }
+
+    @Test
+    public void testThatAllTheElementInTheSet_CanBeDeletedAtOnce_ByUsingTheClearFunction(){
+        assertTrue(set.IsEmpty());
+        set.add(34);
+        set.add(19);
+        set.add(400);
+        set.add(38);
+        set.add(42);
+        assertEquals(5, set.getNumberOfSets());
+        set.clear();
+        assertEquals(0, set.getNumberOfSets());
+    }
+
+    @Test
+    public void testThatTwoSetsCanBeCompared_UsingTheEqualFunction(){
+        assertTrue(set.IsEmpty());
+        set.addAll(new int[] {123,37,34,89,99});
+        int[] newSet = {37,123,34,89,99};
+        assertTrue(set.equals(newSet));
+    }
+
+    @Test
+    public void testThatTheHashCodeOfASetCanBeGotten(){
+        assertTrue(set.IsEmpty());
+        set.addAll(new int[] {10,37,34,89,20});
+        assertEquals(190,set.hashCode());
+        set.clear();
+        set.addAll(new int[] {10,37,20,89,20});
+        assertEquals(156,set.hashCode());
+    }
+
+    @Test
+    public void testThatAcopyOfASetCanBeGotten(){
+        assertTrue(set.IsEmpty());
+        set.addAll(new int[] {10,37,34,89,20});
+        assertEquals(5, set.getNumberOfSets());
+        assertArrayEquals(new int[] {10,37,34,89,20}, set.copyOf());
+    }
 
     @Test
     public void testThatThe_Of_Function_ReturnAnEmptySet(){
@@ -170,26 +220,29 @@ public class OpzzySetTest{
     }
 
     @Test
-    public void testThatThe_OfTwoNumbers_Function_ReturnAnEmptySet(){
+    public void testThatThe_OfTwoNumbers_Function_ReturnACollectionOfTwoNumbersThatWasTaken(){
         assertTrue(set.IsEmpty());
         assertArrayEquals(new int[] {23,45} ,set.ofTwoNumbers(23,45));
     }
 
     @Test
-    public void testThatThe_OfThreeNumbers_Function_ReturnAnEmptySet(){
+    public void testThatThe_OfThreeNumbers_Function_ReturnACollectionOfThreeNumbersThatWasTaken(){
         assertTrue(set.IsEmpty());
         assertArrayEquals(new int[] {23,45,96},set.ofThreeNumbers(23,45,96));
     }
 
     @Test
-    public void testThatThe_OfFourNumbers_Function_ReturnAnEmptySet(){
+    public void testThatThe_OfFourNumbers_Function_ReturnACollectionOfFourNumbersThatWasTaken(){
         assertTrue(set.IsEmpty());
         assertArrayEquals(new int[] {23,45,67,79} ,set.ofFourNumbers(23,45,67,79));
     }
 
     @Test
-    public void testThatThe_OfFiveNumbers_Function_ReturnAnEmptySet(){
+    public void testThatThe_OfFiveNumbers_Function_ReturnACollectionOfFiveNumbersThatWasTaken(){
         assertTrue(set.IsEmpty());
         assertArrayEquals(new int[] {23,45,42,13,58} ,set.ofFiveNumbers(23,45,42,13,58));
     }
+
+//    @Test
+//    public void
 }
