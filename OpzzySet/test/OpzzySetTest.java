@@ -243,6 +243,10 @@ public class OpzzySetTest{
         assertArrayEquals(new int[] {23,45,42,13,58} ,set.ofFiveNumbers(23,45,42,13,58));
     }
 
-//    @Test
-//    public void
+   @Test
+   public void testThatACopyOfTheSetCanBeRetured(){
+        assertTrue(set.IsEmpty());
+        set.addAll(new int[] {30,45,50,19,20});
+        assertArrayEquals(new int[] {30,45,50,19,20},set.copyOf());
+   }
 }
