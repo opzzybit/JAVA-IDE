@@ -91,6 +91,20 @@ public class MainApplication {
     public static void println(Object printOUt){
         System.out.println(printOUt);
     }
+    public static int toInt(String input){
+        int UserId = 0;
+        while(true) {
+            try {
+                int UserEntryId = Integer.parseInt(input);
+                UserId = UserEntryId;
+                break;
+            }
+            catch (NumberFormatException error) {
+                System.out.println(error.getMessage());
+            }
+        }
+        return UserId;
+    }
 
     public static void CreateAccount() {
         print("\t\tCREATE ACCOUNT");
@@ -166,18 +180,8 @@ public class MainApplication {
         try{
             println("Enter Entry Id");
             String idInput = input.nextLine();
-            int id = 0;
-            while(true) {
-                try {
-                    int entryId = Integer.parseInt(idInput);
-                    id = entryId;
-                    break;
-                }
-                catch (NumberFormatException error) {
-                    System.out.println(error.getMessage());
-                }
-            }
-            Entry found = diary.findEntryById(id);
+
+            Entry found = diary.findEntryById(toInt(idInput));
             println("Entry Date "+found.getDateCreated());
             println("Entry ID : " + found.getId());
             println("Entry Title : " + found.getTitle());
@@ -196,24 +200,14 @@ public class MainApplication {
             println("Enter entry Id");
             String userIdInput = input.nextLine();
             print();
-            int UserId = 0;
-            while(true) {
-                try {
-                    int UserEntryId = Integer.parseInt(userIdInput);
-                    UserId = UserEntryId;
-                    break;
-                }
-                catch (NumberFormatException error) {
-                    System.out.println(error.getMessage());
-                }
-            }
+
             println("Enter Title:");
             String titleInput = input.nextLine();
             print();
             println("Enter Body:");
             String bodyInput = input.nextLine();
 
-            diary.updateEntry(UserId,titleInput,bodyInput);
+            diary.updateEntry(toInt(userIdInput),titleInput,bodyInput);
             print("Entry Updated!");
         }
         catch (IllegalArgumentException error) {
