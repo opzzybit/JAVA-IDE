@@ -6,6 +6,7 @@ public class MainApplication {
     private  static Scanner input = new Scanner(System.in);
 
     public static void main(String[] args) {
+        print();
         print("\t\tWELCOME TO OPZZY DIARY");
         print();
         while(true){
@@ -113,24 +114,45 @@ public class MainApplication {
         println("Enter your name:");
         String userName = input.nextLine();
 
-        print();
-        println("Enter your Password");
-        String password = input.nextLine();
-
+        String passwordSaver = "";
         while (true) {
-            println("Confirm your Password");
-            String confirmPassword = input.nextLine();
-            if (confirmPassword.equals(password)) {
+            print();
+            println("Enter your Password");
+            String password = input.nextLine();
+
+            try {
+                Integer.parseInt(password);
+                passwordSaver = password;
                 break;
-            } else {
-                println("Wrong Password!");
-                print();
+            } catch (NumberFormatException error) {
+                println("Please enter digits only, not letters or symbols!");
             }
         }
-        diaries.add(userName,password);
+
+        while (true) {
+            print();
+            println("Confirm your Password");
+            String confirmPassword = input.nextLine();
+
+            try {
+                Integer.parseInt(confirmPassword);
+                if (confirmPassword.equals(passwordSaver)) {
+                    break;
+                } else {
+                    println("Wrong Password!");
+                    print();
+                }
+            } catch (NumberFormatException error) {
+                println("Please enter digits only, not letters or symbols!");
+            }
+        }
+
+        diaries.add(userName, passwordSaver);
         diary = diaries.findByUsername(userName);
         print("Account Created!");
     }
+
+
 
     public static void lockDiary() {
         diary.lockDiary();
@@ -182,10 +204,10 @@ public class MainApplication {
             String idInput = input.nextLine();
 
             Entry found = diary.findEntryById(toInt(idInput));
-            println("Entry Date "+found.getDateCreated());
-            println("Entry ID : " + found.getId());
-            println("Entry Title : " + found.getTitle());
-            println("Entry Body : " + found.getBody());
+            println("Entry Date: "+found.getDateCreated());
+            println("Entry ID: " + found.getId());
+            println("Entry Title: " + found.getTitle());
+            println("Entry Body: " + found.getBody());
         }
         catch (IllegalArgumentException error) {
             print();
@@ -220,21 +242,21 @@ public class MainApplication {
         print("\t\tDelete Entry");
         print();
         try{
-            println("Enter entry user Id");
-            String userId = input.nextLine();
-            print();
-            int UserId = 0;
+            int userId = 0;
             while(true) {
+                println("Enter entry user Id");
+                String userIdInput = input.nextLine();
+                print();
                 try {
-                    int id = Integer.parseInt(userId);
-                    UserId = id;
+                    int id = Integer.parseInt(userIdInput);
+                    userId = id;
                     break;
                 }
                 catch (NumberFormatException error) {
                     System.out.println(error.getMessage());
                 }
             }
-            diary.deleteEntry(UserId);
+            diary.deleteEntry(userId);
             print("Entry Deleted!");
         }
         catch (IllegalArgumentException error) {
