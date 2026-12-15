@@ -92,65 +92,43 @@ public class MainApplication {
     public static void println(Object printOUt){
         System.out.println(printOUt);
     }
-    public static int toInt(String input){
-        int UserId = 0;
-        while(true) {
-            try {
-                int UserEntryId = Integer.parseInt(input);
-                UserId = UserEntryId;
-                break;
-            }
-            catch (NumberFormatException error) {
-                System.out.println(error.getMessage());
-            }
-        }
-        return UserId;
-    }
+
 
     public static void CreateAccount() {
         print("\t\tCREATE ACCOUNT");
+        try {
+            print();
+            println("Enter your name:");
+            String userName = input.nextLine();
 
-        print();
-        println("Enter your name:");
-        String userName = input.nextLine();
-
-        String passwordSaver = "";
-        while (true) {
             print();
             println("Enter your Password");
             String password = input.nextLine();
 
-            try {
-                Integer.parseInt(password);
-                passwordSaver = password;
-                break;
-            } catch (NumberFormatException error) {
-                println("Please enter digits only, not letters or symbols!");
-            }
-        }
+            while (true) {
+                print();
+                println("Confirm your Password");
+                String confirmPassword = input.nextLine();
 
-        while (true) {
-            print();
-            println("Confirm your Password");
-            String confirmPassword = input.nextLine();
 
-            try {
-                Integer.parseInt(confirmPassword);
-                if (confirmPassword.equals(passwordSaver)) {
+                if (confirmPassword.equals(password)) {
                     break;
                 } else {
                     println("Wrong Password!");
                     print();
-                }
-            } catch (NumberFormatException error) {
-                println("Please enter digits only, not letters or symbols!");
-            }
-        }
 
-        diaries.add(userName, passwordSaver);
-        diary = diaries.findByUsername(userName);
-        print("Account Created!");
+                }
+            }
+
+            diaries.add(userName, password);
+            diary = diaries.findByUsername(userName);
+            print("Account Created!");
+        }
+        catch (IllegalArgumentException error) {
+            System.err.println(error.getMessage());
+        }
     }
+
 
 
 
@@ -196,40 +174,63 @@ public class MainApplication {
         }
     }
 
-    public static  void findEntry(){
+    public static  void findEntry() {
         print("\t\tFIND ENTRY");
         print();
-        try{
-            println("Enter Entry Id");
-            String idInput = input.nextLine();
+        try {
+            int userId = 0;
+            while (true) {
+                println("Enter Entry Id");
+                String idInput = input.nextLine();
+                try {
+                    int id = Integer.parseInt(idInput);
+                    userId = id;
+                    break;
+                }
+                catch (NumberFormatException error) {
+                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                }
 
-            Entry found = diary.findEntryById(toInt(idInput));
-            println("Entry Date: "+found.getDateCreated());
-            println("Entry ID: " + found.getId());
-            println("Entry Title: " + found.getTitle());
-            println("Entry Body: " + found.getBody());
-        }
-        catch (IllegalArgumentException error) {
+                Entry found = diary.findEntryById(userId);
+                println("Entry Date: " + found.getDateCreated());
+                println("Entry ID: " + found.getId());
+                println("Entry Title: " + found.getTitle());
+                println("Entry Body: " + found.getBody());
+            }
+        } catch (IllegalArgumentException error) {
             print();
             print(error.getMessage());
         }
     }
 
+
     public static  void updateEntry(){
         print("\t\tUPDATE ENTRY");
         print();
-        try{
-            println("Enter entry Id");
-            String userIdInput = input.nextLine();
-            print();
+        try {
+            int userId = 0;
+            while (true) {
+                println("Enter entry Id");
+                String userIdInput = input.nextLine();
+                print();
+                try {
+                    int id = Integer.parseInt(userIdInput);
+                    userId = id;
+                    break;
+                }
+                catch (NumberFormatException error) {
+                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                }
 
+
+            }
             println("Enter Title:");
             String titleInput = input.nextLine();
             print();
             println("Enter Body:");
             String bodyInput = input.nextLine();
 
-            diary.updateEntry(toInt(userIdInput),titleInput,bodyInput);
+            diary.updateEntry(userId,titleInput,bodyInput);
             print("Entry Updated!");
         }
         catch (IllegalArgumentException error) {
