@@ -65,13 +65,18 @@ public class Bank {
             }
         }
 
-        public void deposit(int amount) {
-            verifyLoggedIn();
+    public void deposit(int amount, int pin) {
+        verifyLoggedIn();
+        validatePin(pin);
 
-            if (amount > 0) {
-                loggedInAccount.deposit(amount);
-            }
+        if (loggedInAccount.getTransactionPin() != pin) {
+            throw new SecurityException("Invalid PIN");
         }
+
+        if (amount > 0) {
+            loggedInAccount.deposit(amount);
+        }
+    }
 
         public void withdraw(int amount, int pin) {
             verifyLoggedIn();
