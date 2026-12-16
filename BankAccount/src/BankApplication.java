@@ -87,6 +87,10 @@ public class BankApplication {
         System.out.println(printOUt);
     }
 
+    public static void printError(Object printOUt) {
+        System.err.println(printOUt);
+    }
+
     public static void createAccount() {
         print("\t\tCREATE ACCOUNT");
         try {
@@ -105,7 +109,7 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
@@ -118,12 +122,12 @@ public class BankApplication {
                     if (confirmPin == pin) {
                         break;
                     } else {
-                        println("Wrong PIN!");
+                        printError("Wrong PIN!");
                         print();
                     }
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
@@ -134,7 +138,7 @@ public class BankApplication {
         }
         catch (IllegalArgumentException error) {
             print();
-            System.err.println(error.getMessage());
+            printError(error.getMessage());
         }
     }
 
@@ -152,7 +156,7 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
@@ -167,7 +171,7 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
@@ -177,7 +181,7 @@ public class BankApplication {
         }
         catch (IllegalArgumentException | SecurityException error) {
             print();
-            println(error.getMessage());
+            printError(error.getMessage());
         }
     }
 
@@ -195,7 +199,7 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
@@ -210,12 +214,12 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
             if (amount <= 0) {
-                println("Invalid amount! Enter an amount greater than 0.");
+                printError("Invalid amount! Enter an amount greater than 0.");
                 return;
             }
 
@@ -225,10 +229,9 @@ public class BankApplication {
         }
         catch (IllegalStateException | IllegalArgumentException | SecurityException error) {
             print();
-            println(error.getMessage());
+            printError(error.getMessage());
         }
     }
-
 
     public static void withdraw() {
         print("\t\tWITHDRAW");
@@ -244,7 +247,7 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
@@ -259,19 +262,19 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
             int balanceBefore = bank.checkBalance(pin);
 
             if (amount <= 0) {
-                println("Invalid amount! Enter an amount greater than 0.");
+                printError("Invalid amount! Enter an amount greater than 0.");
                 return;
             }
 
             if (amount > balanceBefore) {
-                println("Insufficient funds!");
+                printError("Insufficient funds!");
                 return;
             }
 
@@ -281,7 +284,7 @@ public class BankApplication {
         }
         catch (IllegalStateException | IllegalArgumentException | SecurityException error) {
             print();
-            println(error.getMessage());
+            printError(error.getMessage());
         }
     }
 
@@ -299,7 +302,7 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
@@ -309,7 +312,7 @@ public class BankApplication {
         }
         catch (IllegalStateException | IllegalArgumentException | SecurityException error) {
             print();
-            println(error.getMessage());
+            printError(error.getMessage());
         }
     }
 
@@ -327,7 +330,7 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
@@ -342,7 +345,7 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
@@ -357,19 +360,19 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
             int balanceBefore = bank.checkBalance(pin);
 
             if (amount <= 0) {
-                println("Invalid amount! Enter an amount greater than 0.");
+                printError("Invalid amount! Enter an amount greater than 0.");
                 return;
             }
 
             if (amount > balanceBefore) {
-                println("Insufficient funds!");
+                printError("Insufficient funds!");
                 return;
             }
 
@@ -379,7 +382,7 @@ public class BankApplication {
         }
         catch (IllegalStateException | IllegalArgumentException | SecurityException error) {
             print();
-            println(error.getMessage());
+            printError(error.getMessage());
         }
     }
 
@@ -397,7 +400,7 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
@@ -412,7 +415,7 @@ public class BankApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
@@ -425,12 +428,12 @@ public class BankApplication {
                     if (confirmPin == newPin) {
                         break;
                     } else {
-                        println("Wrong PIN!");
+                        printError("Wrong PIN!");
                         print();
                     }
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
 
@@ -440,7 +443,7 @@ public class BankApplication {
         }
         catch (IllegalStateException | IllegalArgumentException | SecurityException error) {
             print();
-            println(error.getMessage());
+            printError(error.getMessage());
         }
     }
 
@@ -449,5 +452,3 @@ public class BankApplication {
         println("Logged Out Successfully!");
     }
 }
-
-
