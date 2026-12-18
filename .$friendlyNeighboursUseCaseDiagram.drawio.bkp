@@ -11,7 +11,7 @@
         </UserObject>
         <UserObject label="FriendlyNeighboursUseCase" plantUmlId="rect_0" plantUmlBaseStyle="swimlane;collapsible=0;startSize=26;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;fontColor=#000000;fontSize=13;fontStyle=1;whiteSpace=wrap;shadow=0;" plantUmlBaseValue="FriendlyNeighboursUseCase" id="Pomr7uCXBkmRayZRJ6DN-2">
           <mxCell parent="Pomr7uCXBkmRayZRJ6DN-1" style="swimlane;collapsible=0;startSize=26;fillColor=none;swimlaneFillColor=none;strokeColor=#181818;fontColor=#000000;fontSize=13;fontStyle=1;whiteSpace=wrap;shadow=0;" vertex="1">
-            <mxGeometry height="572" width="498" x="169.995" y="320" as="geometry" />
+            <mxGeometry height="572" width="498" x="169.995" y="310" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="Register / Login" plantUmlId="uc_1" plantUmlBaseStyle="ellipse;html=1;fillColor=#6D8291;strokeColor=#2F3640;whiteSpace=wrap;fontColor=#FFFFFF;fontSize=14;shadow=0;" plantUmlBaseValue="Register / Login" id="Pomr7uCXBkmRayZRJ6DN-3">
@@ -36,7 +36,7 @@
         </UserObject>
         <UserObject label="Create Shared Expense" plantUmlId="uc_5" plantUmlBaseStyle="ellipse;html=1;fillColor=#6D8291;strokeColor=#2F3640;whiteSpace=wrap;fontColor=#FFFFFF;fontSize=14;shadow=0;" plantUmlBaseValue="Create Shared Expense" id="Pomr7uCXBkmRayZRJ6DN-7">
           <mxCell parent="Pomr7uCXBkmRayZRJ6DN-2" style="ellipse;html=1;fillColor=#6D8291;strokeColor=#2F3640;whiteSpace=wrap;fontColor=#FFFFFF;fontSize=14;shadow=0;" vertex="1">
-            <mxGeometry height="42" width="185" x="16" y="303" as="geometry" />
+            <mxGeometry height="42" width="185" x="23.009999999999998" y="315" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="Make Payment" plantUmlId="uc_6" plantUmlBaseStyle="ellipse;html=1;fillColor=#6D8291;strokeColor=#2F3640;whiteSpace=wrap;fontColor=#FFFFFF;fontSize=14;shadow=0;" plantUmlBaseValue="Make Payment" id="Pomr7uCXBkmRayZRJ6DN-8">
@@ -46,7 +46,7 @@
         </UserObject>
         <UserObject label="Send Reminder" plantUmlId="uc_7" plantUmlBaseStyle="ellipse;html=1;fillColor=#6D8291;strokeColor=#2F3640;whiteSpace=wrap;fontColor=#FFFFFF;fontSize=14;shadow=0;" plantUmlBaseValue="Send Reminder" id="Pomr7uCXBkmRayZRJ6DN-9">
           <mxCell parent="Pomr7uCXBkmRayZRJ6DN-2" style="ellipse;html=1;fillColor=#6D8291;strokeColor=#2F3640;whiteSpace=wrap;fontColor=#FFFFFF;fontSize=14;shadow=0;" vertex="1">
-            <mxGeometry height="32" width="138" x="70.01" y="448" as="geometry" />
+            <mxGeometry height="32" width="138" x="80" y="440" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="View Payment History" plantUmlId="uc_8" plantUmlBaseStyle="ellipse;html=1;fillColor=#6D8291;strokeColor=#2F3640;whiteSpace=wrap;fontColor=#FFFFFF;fontSize=14;shadow=0;" plantUmlBaseValue="View Payment History" id="Pomr7uCXBkmRayZRJ6DN-10">
@@ -66,7 +66,7 @@
         </UserObject>
         <UserObject label="View Pending Bills" plantUmlId="uc_11" plantUmlBaseStyle="ellipse;html=1;fillColor=#6D8291;strokeColor=#2F3640;whiteSpace=wrap;fontColor=#FFFFFF;fontSize=14;shadow=0;" plantUmlBaseValue="View Pending Bills" id="Pomr7uCXBkmRayZRJ6DN-13">
           <mxCell parent="Pomr7uCXBkmRayZRJ6DN-2" style="ellipse;html=1;fillColor=#6D8291;strokeColor=#2F3640;whiteSpace=wrap;fontColor=#FFFFFF;fontSize=14;shadow=0;" vertex="1">
-            <mxGeometry height="37" width="159" x="323" y="342.5" as="geometry" />
+            <mxGeometry height="37" width="159" x="323" y="320" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="«include»" plantUmlId="rel_25" plantUmlBaseStyle="endArrow=open;dashed=1;dashPattern=7 7;strokeColor=#7E68AF;fontColor=#000000;fontSize=13;edgeStyle=none;rounded=0;html=1;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="«include»" id="Pomr7uCXBkmRayZRJ6DN-27">
@@ -145,8 +145,12 @@
           </mxCell>
         </UserObject>
         <UserObject label="" plantUmlId="rel_24" plantUmlBaseStyle="endArrow=none;strokeColor=#7E68AF;fontColor=#000000;fontSize=13;edgeStyle=none;rounded=0;html=1;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="Pomr7uCXBkmRayZRJ6DN-26">
-          <mxCell edge="1" parent="Pomr7uCXBkmRayZRJ6DN-1" source="Pomr7uCXBkmRayZRJ6DN-9" style="endArrow=none;strokeColor=#7E68AF;fontColor=#000000;fontSize=13;edgeStyle=none;rounded=0;html=1;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;entryX=0.5;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="Pomr7uCXBkmRayZRJ6DN-16">
-            <mxGeometry relative="1" as="geometry" />
+          <mxCell edge="1" parent="Pomr7uCXBkmRayZRJ6DN-1" source="Pomr7uCXBkmRayZRJ6DN-9" style="endArrow=none;strokeColor=#7E68AF;fontColor=#000000;fontSize=13;edgeStyle=none;rounded=0;html=1;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;entryX=0.5;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="Pomr7uCXBkmRayZRJ6DN-16">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="610" y="680" />
+              </Array>
+            </mxGeometry>
           </mxCell>
         </UserObject>
       </root>
