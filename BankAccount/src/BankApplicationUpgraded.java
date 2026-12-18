@@ -8,7 +8,7 @@ public class BankApplicationUpgraded {
 
             while (true) {
                 String menu = """
-                             BANK MENU
+                               BANK MENU
                 ===========================================
                 1. Create Account.
                 2. Login.
