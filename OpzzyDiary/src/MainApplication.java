@@ -1,35 +1,35 @@
 import java.util.Scanner;
 
 public class MainApplication {
-    private  static Diary diary = null;
-    private  static Diaries diaries = new Diaries();
-    private  static Scanner input = new Scanner(System.in);
+    private static Diary diary = null;
+    private static Diaries diaries = new Diaries();
+    private static Scanner input = new Scanner(System.in);
 
     public static void main(String[] args) {
         print();
         print("\t\tWELCOME TO OPZZY DIARY");
         print();
-        while(true){
+        while (true) {
             print();
             String menu = """
                              DIARY MENU
                 ===========================================
                 1. Create Account.
-                
+
                 2. Lock Diary.
-                
+
                 3. Unlock Diary.
-                
-                4. create Entry.
-                
+
+                4. Create Entry.
+
                 5. Find Entry.
-                
+
                 6. Update Entry.
-                
+
                 7. Delete Entry.
-                
+
                 8. Delete Account.
-                
+
                 0. Exit
                 =============================================
                 """;
@@ -46,38 +46,31 @@ public class MainApplication {
 
             switch (choice) {
                 case "1" -> {
-                    CreateAccount();
+                    createAccount();
                 }
                 case "2" -> {
                     lockDiary();
                 }
-
                 case "3" -> {
                     unlockDiary();
                 }
-
                 case "4" -> {
                     createEntry();
                 }
-
                 case "5" -> {
                     findEntry();
                 }
-
                 case "6" -> {
                     updateEntry();
                 }
-
                 case "7" -> {
                     deleteEntry();
                 }
-
                 case "8" -> {
                     deleteAccount();
                 }
-
                 default -> {
-                    print("Invalid choice, please enter from 0-8");
+                    printError("Invalid choice, please enter from 0-8");
                 }
             }
         }
@@ -86,15 +79,26 @@ public class MainApplication {
     public static void print(Object printOUt) {
         System.out.print(printOUt);
     }
-    public static void print(){
+
+    public static void print() {
         System.out.println();
     }
-    public static void println(Object printOUt){
+
+    public static void println(Object printOUt) {
         System.out.println(printOUt);
     }
 
+    public static void printError(Object printOUt) {
+        System.err.println(printOUt);
+    }
 
-    public static void CreateAccount() {
+    private static void verifyDiaryExists() {
+        if (diary == null) {
+            throw new IllegalStateException("Please create an account first!");
+        }
+    }
+
+    public static void createAccount() {
         print("\t\tCREATE ACCOUNT");
         try {
             print();
@@ -102,46 +106,50 @@ public class MainApplication {
             String userName = input.nextLine();
 
             print();
-            println("Enter your Password");
+            println("Enter your Password:");
             String password = input.nextLine();
 
             while (true) {
                 print();
-                println("Confirm your Password");
+                println("Confirm your Password:");
                 String confirmPassword = input.nextLine();
-
 
                 if (confirmPassword.equals(password)) {
                     break;
                 } else {
-                    println("Wrong Password!");
+                    printError("Wrong Password!");
                     print();
-
                 }
             }
 
             diaries.add(userName, password);
             diary = diaries.findByUsername(userName);
-            print("Account Created!");
+            print();
+            println("Account Created!");
         }
         catch (IllegalArgumentException error) {
-            System.err.println(error.getMessage());
+            print();
+            printError(error.getMessage());
         }
     }
 
-
-
-
     public static void lockDiary() {
-        diary.lockDiary();
-        print("Diary Locked!");
+        try {
+            verifyDiaryExists();
+            diary.lockDiary();
+            println("Diary Locked!");
+        }
+        catch (IllegalStateException error) {
+            printError(error.getMessage());
+        }
     }
 
     public static void unlockDiary() {
         print("\t\tUNLOCK DIARY");
         print();
-        println("Enter your Password");
         try {
+            verifyDiaryExists();
+            println("Enter your Password:");
             String password = input.nextLine();
 
             diary.unlockDiary(password);
@@ -149,38 +157,41 @@ public class MainApplication {
             print();
             println("Diary Unlocked!");
         }
-        catch (IllegalArgumentException error) {
+        catch (IllegalStateException | IllegalArgumentException | SecurityException error) {
             print();
-            println(error.getMessage());
+            printError(error.getMessage());
         }
     }
 
-    public static  void createEntry(){
+    public static void createEntry() {
         print("\t\tCREATE ENTRY");
         print();
-        try{
+        try {
+            verifyDiaryExists();
             println("Enter Title:");
             String title = input.nextLine();
             print();
             println("Enter Body:");
             String body = input.nextLine();
 
-            diary.createEntry(title,body);
-            print("Entry Created!");
-        }
-        catch (IllegalArgumentException error) {
+            diary.createEntry(title, body);
             print();
-            print(error.getMessage());
+            println("Entry Created!");
+        }
+        catch (IllegalStateException | IllegalArgumentException error) {
+            print();
+            printError(error.getMessage());
         }
     }
 
-    public static  void findEntry() {
+    public static void findEntry() {
         print("\t\tFIND ENTRY");
         print();
         try {
+            verifyDiaryExists();
             int userId = 0;
             while (true) {
-                println("Enter Entry Id");
+                println("Enter Entry Id:");
                 String idInput = input.nextLine();
                 try {
                     int id = Integer.parseInt(idInput);
@@ -188,29 +199,31 @@ public class MainApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
-
-                Entry found = diary.findEntryById(userId);
-                println("Entry Date: " + found.getDateCreated());
-                println("Entry ID: " + found.getId());
-                println("Entry Title: " + found.getTitle());
-                println("Entry Body: " + found.getBody());
             }
-        } catch (IllegalArgumentException error) {
+
+            Entry found = diary.findEntryById(userId);
             print();
-            print(error.getMessage());
+            println("Entry Date: " + found.getDateCreated());
+            println("Entry ID: " + found.getId());
+            println("Entry Title: " + found.getTitle());
+            println("Entry Body: " + found.getBody());
+        }
+        catch (IllegalStateException | IllegalArgumentException error) {
+            print();
+            printError(error.getMessage());
         }
     }
 
-
-    public static  void updateEntry(){
+    public static void updateEntry() {
         print("\t\tUPDATE ENTRY");
         print();
         try {
+            verifyDiaryExists();
             int userId = 0;
             while (true) {
-                println("Enter entry Id");
+                println("Enter Entry Id:");
                 String userIdInput = input.nextLine();
                 print();
                 try {
@@ -219,33 +232,34 @@ public class MainApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println("Error! Please enter digits only, not letters or symbols!");
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
-
-
             }
+
             println("Enter Title:");
             String titleInput = input.nextLine();
             print();
             println("Enter Body:");
             String bodyInput = input.nextLine();
 
-            diary.updateEntry(userId,titleInput,bodyInput);
-            print("Entry Updated!");
-        }
-        catch (IllegalArgumentException error) {
+            diary.updateEntry(userId, titleInput, bodyInput);
             print();
-            print(error.getMessage());
+            println("Entry Updated!");
+        }
+        catch (IllegalStateException | IllegalArgumentException error) {
+            print();
+            printError(error.getMessage());
         }
     }
 
-    public static  void deleteEntry(){
-        print("\t\tDelete Entry");
+    public static void deleteEntry() {
+        print("\t\tDELETE ENTRY");
         print();
-        try{
+        try {
+            verifyDiaryExists();
             int userId = 0;
-            while(true) {
-                println("Enter entry user Id");
+            while (true) {
+                println("Enter Entry Id:");
                 String userIdInput = input.nextLine();
                 print();
                 try {
@@ -254,43 +268,51 @@ public class MainApplication {
                     break;
                 }
                 catch (NumberFormatException error) {
-                    System.out.println(error.getMessage());
+                    printError("Error! Please enter digits only, not letters or symbols!");
                 }
             }
+
             diary.deleteEntry(userId);
-            print("Entry Deleted!");
-        }
-        catch (IllegalArgumentException error) {
             print();
-            print(error.getMessage());
+            println("Entry Deleted!");
+        }
+        catch (IllegalStateException | IllegalArgumentException error) {
+            print();
+            printError(error.getMessage());
         }
     }
 
-    public static  void deleteAccount(){
-        print("\t\tDelete Account");
+    public static void deleteAccount() {
+        print("\t\tDELETE ACCOUNT");
         print();
-        while(true) {
-            println("Enter your Username:");
-            String userName = input.nextLine();
-            println("Enter your Password:");
-            String password = input.nextLine();
-            print();
-            println("Are You Sure You Want To Delete your Account? YES/NO:");
-            String answer = input.nextLine();
-            if (answer.equalsIgnoreCase("YES")) {
-                diaries.delete(userName,password);
-                print("Account Deleted!");
-            }
-            else if (answer.equalsIgnoreCase("NO")) {
-                break;
-            }
-            else {
-                print("Invalid Choice! YES/NO");
+        try {
+            verifyDiaryExists();
+            while (true) {
+                println("Enter your Username:");
+                String userName = input.nextLine();
+                println("Enter your Password:");
+                String password = input.nextLine();
+                print();
+                println("Are You Sure You Want To Delete your Account? YES/NO:");
+                String answer = input.nextLine();
+                if (answer.equalsIgnoreCase("YES")) {
+                    diaries.delete(userName, password);
+                    diary = null;
+                    print();
+                    println("Account Deleted!");
+                    break;
+                }
+                else if (answer.equalsIgnoreCase("NO")) {
+                    break;
+                }
+                else {
+                    printError("Invalid Choice! YES/NO");
+                }
             }
         }
+        catch (IllegalStateException | IllegalArgumentException | SecurityException error) {
+            print();
+            printError(error.getMessage());
+        }
     }
-
-
-
-
 }
