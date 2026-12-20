@@ -2,155 +2,184 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class TransportApplication {
-    private static ArrayList<Danfo> danfoList = new ArrayList<>();
-    private static ArrayList<KekeNapep> kekeList = new ArrayList<>();
-    private static ArrayList<BrtBus> brtList = new ArrayList<>();
 
-    private static Scanner input = new Scanner(System.in);
+    private static final ArrayList<Danfo> danfoList = new ArrayList<>();
+    private static final ArrayList<KekeNapep> kekeList = new ArrayList<>();
+    private static final ArrayList<BrtBus> brtList = new ArrayList<>();
+    private static final Scanner input = new Scanner(System.in);
+
+    /*=========================================================================
+                                  MAIN ENTRY POINT
+     =========================================================================*/
 
     public static void main(String[] args) {
-        print();
-        print("\t\tWELCOME TO OPZZY TRANSPORT SYSTEM");
-        print();
+        println();
+        println("\t\tWELCOME TO OPZZY TRANSPORT SYSTEM");
 
         while (true) {
-            print();
             String roleMenu = """
                              SELECT USER ROLE
                 ===========================================
                 1. Driver (Register & Operate Vehicle).
-
                 2. Passenger (Board & Pay Fare).
-
                 0. Exit.
                 =============================================
                 """;
-            print(roleMenu);
-
-            print();
-            println("Enter your choice:");
-            String choice = input.nextLine();
-            print();
-
-            if (choice.equals("0")) {
-                println("Thank you for using Opzzy Transport System!");
-                break;
-            }
+            String choice = readMenuChoice(roleMenu);
 
             switch (choice) {
-                case "1" -> {
-                    driverRoleMenu();
+                case "1" -> driverRoleMenu();
+                case "2" -> passengerMenu();
+                case "0" -> {
+                    println("Thank you for using Opzzy Transport System!");
+                    return;
                 }
-                case "2" -> {
-                    passengerMenu();
-                }
-                default -> {
-                    printError("Invalid choice, please enter from 0-2");
-                }
+                default -> printError("Invalid choice, please enter from 0-2");
             }
         }
     }
 
-    public static void print(Object printOut) {
-        System.out.print(printOut);
-    }
-
-    public static void print() {
-        System.out.println();
-    }
-
-    public static void println(Object printOut) {
-        System.out.println(printOut);
-    }
-
-    public static void printError(Object printOut) {
-        System.err.println(printOut);
-    }
+    /*=========================================================================
+                                  NAVIGATION MENUS
+     =========================================================================*/
 
     public static void driverRoleMenu() {
         while (true) {
-            print();
             String menu = """
                              DRIVER PORTAL
                 ===========================================
                 1. Register New Vehicle.
-
                 2. Operate Existing Registered Vehicle.
-
                 0. Back to Role Menu.
                 =============================================
                 """;
-            print(menu);
-
-            print();
-            println("Enter your choice:");
-            String choice = input.nextLine();
-            print();
-
-            if (choice.equals("0")) {
-                break;
-            }
+            String choice = readMenuChoice(menu);
 
             switch (choice) {
-                case "1" -> {
-                    driverRegistrationMenu();
+                case "1" -> driverRegistrationMenu();
+                case "2" -> selectRegisteredVehicleToOperate();
+                case "0" -> {
+                    return;
                 }
-                case "2" -> {
-                    selectRegisteredVehicleToOperate();
-                }
-                default -> {
-                    printError("Invalid choice, please enter from 0-2");
-                }
+                default -> printError("Invalid choice, please enter from 0-2");
             }
         }
     }
 
     public static void driverRegistrationMenu() {
         while (true) {
-            print();
             String menu = """
                          DRIVER VEHICLE REGISTRATION
                 ===========================================
                 1. Register Danfo.
-
                 2. Register Keke Napep.
-
                 3. Register BRT Bus.
-
                 0. Back.
                 =============================================
                 """;
-            print(menu);
-
-            print();
-            println("Choose vehicle type to register:");
-            String choice = input.nextLine();
-            print();
-
-            if (choice.equals("0")) {
-                break;
-            }
+            String choice = readMenuChoice(menu, "Choose vehicle type to register:");
 
             switch (choice) {
-                case "1" -> {
-                    registerDanfo();
+                case "1" -> registerDanfo();
+                case "2" -> registerKeke();
+                case "3" -> registerBrt();
+                case "0" -> {
+                    return;
                 }
-                case "2" -> {
-                    registerKeke();
-                }
-                case "3" -> {
-                    registerBrt();
-                }
-                default -> {
-                    printError("Invalid choice, please enter from 0-3");
-                }
+                default -> printError("Invalid choice, please enter from 0-3");
             }
         }
     }
 
+    public static void selectRegisteredVehicleToOperate() {
+        while (true) {
+            String menu = """
+                           SELECT VEHICLE CATEGORY
+                ===========================================
+                1. Danfo (%d registered).
+                2. Keke Napep (%d registered).
+                3. BRT Bus (%d registered).
+                0. Back.
+                =============================================
+                """.formatted(danfoList.size(), kekeList.size(), brtList.size());
+            String choice = readMenuChoice(menu);
+
+            switch (choice) {
+                case "1" -> {
+                    Danfo selected = chooseDanfoFromList();
+                    if (selected != null) {
+                        danfoDriverMenu(selected);
+                    }
+                }
+                case "2" -> {
+                    KekeNapep selected = chooseKekeFromList();
+                    if (selected != null) {
+                        kekeDriverMenu(selected);
+                    }
+                }
+                case "3" -> {
+                    BrtBus selected = chooseBrtFromList();
+                    if (selected != null) {
+                        brtDriverMenu(selected);
+                    }
+                }
+                case "0" -> {
+                    return;
+                }
+                default -> printError("Invalid choice, please enter from 0-3");
+            }
+        }
+    }
+
+    public static void passengerMenu() {
+        while (true) {
+            String menu = """
+                              PASSENGER MENU
+                ===========================================
+                1. Board Danfo (%d available).
+                2. Board Keke Napep (%d available).
+                3. Board BRT Bus (%d available).
+                0. Back to Role Menu.
+                =============================================
+                """.formatted(danfoList.size(), kekeList.size(), brtList.size());
+            String choice = readMenuChoice(menu, "Select transport to board:");
+
+            switch (choice) {
+                case "1" -> {
+                    Danfo selected = chooseDanfoFromList();
+                    if (selected != null) {
+                        printDanfoDetails(selected);
+                        confirmDanfoPayment(selected);
+                    }
+                }
+                case "2" -> {
+                    KekeNapep selected = chooseKekeFromList();
+                    if (selected != null) {
+                        printKekeDetails(selected);
+                        confirmKekePayment(selected);
+                    }
+                }
+                case "3" -> {
+                    BrtBus selected = chooseBrtFromList();
+                    if (selected != null) {
+                        printBrtDetails(selected);
+                        confirmBrtPayment(selected);
+                    }
+                }
+                case "0" -> {
+                    return;
+                }
+                default -> printError("Invalid choice, please enter from 0-3");
+            }
+        }
+    }
+
+    /*=========================================================================
+                                VEHICLE REGISTRATION
+     =========================================================================*/
+
     public static void registerDanfo() {
-        print("\t\tREGISTER DANFO");
-        print();
+        println("\t\tREGISTER DANFO");
         try {
             String plateNumber = readNonEmptyString("Enter Plate Number:");
             int capacity = readPositiveInt("Enter Seating Capacity:", "Capacity must be greater than zero.");
@@ -167,24 +196,24 @@ public class TransportApplication {
             boolean slidingDoor = readSlidingDoorState("Is Sliding Door Open? (yes/no):", currentSpeed);
             int currentPassengers = readPassengerCount("Enter Current Boarded Passengers:", capacity);
 
-            Danfo newDanfo = new Danfo(plateNumber, capacity, driverName, color,
+            Danfo newDanfo = new Danfo(
+                    plateNumber, capacity, driverName, color,
                     fuelLevel, isEngineOn, currentSpeed, currentPassengers,
-                    conductorName, route, slidingDoor, farePrice);
+                    conductorName, route, slidingDoor, farePrice
+            );
 
             danfoList.add(newDanfo);
-            print();
-            println("Danfo Registered Successfully!");
+            println("\nDanfo Registered Successfully!");
             danfoDriverMenu(newDanfo);
 
         } catch (IllegalArgumentException | IllegalStateException error) {
-            print();
+            println();
             printError("Registration Failed: " + error.getMessage());
         }
     }
 
     public static void registerKeke() {
-        print("\t\tREGISTER KEKE NAPEP");
-        print();
+        println("\t\tREGISTER KEKE NAPEP");
         try {
             String plateNumber = readNonEmptyString("Enter Plate Number:");
             int capacity = readPositiveInt("Enter Passenger Capacity (e.g., 3):", "Capacity must be greater than zero.");
@@ -201,24 +230,24 @@ public class TransportApplication {
                     : 0.0;
             int currentPassengers = readPassengerCount("Enter Current Boarded Passengers:", capacity);
 
-            KekeNapep newKeke = new KekeNapep(plateNumber, capacity, driverName, color,
+            KekeNapep newKeke = new KekeNapep(
+                    plateNumber, capacity, driverName, color,
                     fuelLevel, isEngineOn, currentSpeed, currentPassengers,
-                    operatingZone, rainCover, numberOfWheels, backSeatFull);
+                    operatingZone, rainCover, numberOfWheels, backSeatFull
+            );
 
             kekeList.add(newKeke);
-            print();
-            println("Keke Napep Registered Successfully!");
+            println("\nKeke Napep Registered Successfully!");
             kekeDriverMenu(newKeke);
 
         } catch (IllegalArgumentException | IllegalStateException error) {
-            print();
+            println();
             printError("Registration Failed: " + error.getMessage());
         }
     }
 
     public static void registerBrt() {
-        print("\t\tREGISTER BRT BUS");
-        print();
+        println("\t\tREGISTER BRT BUS");
         try {
             String plateNumber = readNonEmptyString("Enter Plate Number:");
             int capacity = readPositiveInt("Enter Seating Capacity:", "Capacity must be greater than zero.");
@@ -235,66 +264,25 @@ public class TransportApplication {
                     : 0.0;
             int currentPassengers = readPassengerCount("Enter Current Boarded Passengers:", capacity + standingCapacity);
 
-            BrtBus newBrt = new BrtBus(plateNumber, capacity, driverName, color,
+            BrtBus newBrt = new BrtBus(
+                    plateNumber, capacity, driverName, color,
                     fuelLevel, isEngineOn, currentSpeed, currentPassengers,
-                    airConditioned, standingCapacity, corridorRoute, cowryReaderActive);
+                    airConditioned, standingCapacity, corridorRoute, cowryReaderActive
+            );
 
             brtList.add(newBrt);
-            print();
-            println("BRT Bus Registered Successfully!");
+            println("\nBRT Bus Registered Successfully!");
             brtDriverMenu(newBrt);
 
         } catch (IllegalArgumentException | IllegalStateException error) {
-            print();
+            println();
             printError("Registration Failed: " + error.getMessage());
         }
     }
 
-    public static void selectRegisteredVehicleToOperate() {
-        print();
-        String menu = """
-                       SELECT VEHICLE CATEGORY
-            ===========================================
-            1. Danfo (%d registered).
-
-            2. Keke Napep (%d registered).
-
-            3. BRT Bus (%d registered).
-
-            0. Back.
-            =============================================
-            """.formatted(danfoList.size(), kekeList.size(), brtList.size());
-        print(menu);
-
-        print();
-        println("Enter your choice:");
-        String choice = input.nextLine();
-        print();
-
-        switch (choice) {
-            case "1" -> {
-                Danfo selected = chooseDanfoFromList();
-                if (selected != null) {
-                    danfoDriverMenu(selected);
-                }
-            }
-            case "2" -> {
-                KekeNapep selected = chooseKekeFromList();
-                if (selected != null) {
-                    kekeDriverMenu(selected);
-                }
-            }
-            case "3" -> {
-                BrtBus selected = chooseBrtFromList();
-                if (selected != null) {
-                    brtDriverMenu(selected);
-                }
-            }
-            case "0" -> {
-            }
-            default -> printError("Invalid choice, please enter from 0-3");
-        }
-    }
+    /*=========================================================================
+                               DRIVER OPERATION MENUS
+     =========================================================================*/
 
     public static void danfoDriverMenu(Danfo danfo) {
         while (true) {
@@ -303,38 +291,19 @@ public class TransportApplication {
                              DANFO DRIVER MENU
                 ===========================================
                 1. Start Engine.
-
                 2. Accelerate.
-
                 3. Brake.
-
                 4. Open Sliding Door.
-
                 5. Close Sliding Door.
-
                 6. Call Passenger.
-
                 7. Announce Bus Stop.
-
                 8. Collect Cash Fare.
-
                 9. Refuel.
-
                 10. Stop Engine.
-
                 0. Back.
                 =============================================
                 """;
-            print(menu);
-
-            print();
-            println("Enter your choice:");
-            String choice = input.nextLine();
-            print();
-
-            if (choice.equals("0")) {
-                break;
-            }
+            String choice = readMenuChoice(menu);
 
             try {
                 switch (choice) {
@@ -348,10 +317,13 @@ public class TransportApplication {
                     case "8" -> danfo.collectCashFare();
                     case "9" -> danfo.refuel();
                     case "10" -> danfo.stopEngine();
+                    case "0" -> {
+                        return;
+                    }
                     default -> printError("Invalid choice, please enter from 0-10");
                 }
             } catch (IllegalStateException | IllegalArgumentException error) {
-                print();
+                println();
                 printError(error.getMessage());
             }
         }
@@ -364,36 +336,18 @@ public class TransportApplication {
                            KEKE NAPEP DRIVER MENU
                 ===========================================
                 1. Start Engine.
-
                 2. Accelerate.
-
                 3. Brake.
-
                 4. Roll Down Rain Cover.
-
                 5. Squeeze Through Traffic.
-
                 6. Make Fast U-Turn.
-
                 7. Negotiate Fare.
-
                 8. Refuel.
-
                 9. Stop Engine.
-
                 0. Back.
                 =============================================
                 """;
-            print(menu);
-
-            print();
-            println("Enter your choice:");
-            String choice = input.nextLine();
-            print();
-
-            if (choice.equals("0")) {
-                break;
-            }
+            String choice = readMenuChoice(menu);
 
             try {
                 switch (choice) {
@@ -406,10 +360,13 @@ public class TransportApplication {
                     case "7" -> keke.negotiateFare();
                     case "8" -> keke.refuel();
                     case "9" -> keke.stopEngine();
+                    case "0" -> {
+                        return;
+                    }
                     default -> printError("Invalid choice, please enter from 0-9");
                 }
             } catch (IllegalStateException | IllegalArgumentException error) {
-                print();
+                println();
                 printError(error.getMessage());
             }
         }
@@ -422,34 +379,17 @@ public class TransportApplication {
                             BRT BUS DRIVER MENU
                 ===========================================
                 1. Start Engine.
-
                 2. Accelerate.
-
                 3. Brake.
-
                 4. Toggle Air Conditioner.
-
                 5. Use Dedicated Lane.
-
                 6. Announce Next Terminal.
-
                 7. Refuel.
-
                 8. Stop Engine.
-
                 0. Back.
                 =============================================
                 """;
-            print(menu);
-
-            print();
-            println("Enter your choice:");
-            String choice = input.nextLine();
-            print();
-
-            if (choice.equals("0")) {
-                break;
-            }
+            String choice = readMenuChoice(menu);
 
             try {
                 switch (choice) {
@@ -461,67 +401,21 @@ public class TransportApplication {
                     case "6" -> brt.announceNextTerminal();
                     case "7" -> brt.refuel();
                     case "8" -> brt.stopEngine();
+                    case "0" -> {
+                        return;
+                    }
                     default -> printError("Invalid choice, please enter from 0-8");
                 }
             } catch (IllegalStateException | IllegalArgumentException error) {
-                print();
+                println();
                 printError(error.getMessage());
             }
         }
     }
 
-    public static void passengerMenu() {
-        while (true) {
-            print();
-            String menu = """
-                              PASSENGER MENU
-                ===========================================
-                1. Board Danfo (%d available).
-
-                2. Board Keke Napep (%d available).
-
-                3. Board BRT Bus (%d available).
-
-                0. Back to Role Menu.
-                =============================================
-                """.formatted(danfoList.size(), kekeList.size(), brtList.size());
-            print(menu);
-
-            print();
-            println("Select transport to board:");
-            String choice = input.nextLine();
-            print();
-
-            if (choice.equals("0")) {
-                break;
-            }
-
-            switch (choice) {
-                case "1" -> {
-                    Danfo selectedDanfo = chooseDanfoFromList();
-                    if (selectedDanfo != null) {
-                        printDanfoDetails(selectedDanfo);
-                        confirmDanfoPayment(selectedDanfo);
-                    }
-                }
-                case "2" -> {
-                    KekeNapep selectedKeke = chooseKekeFromList();
-                    if (selectedKeke != null) {
-                        printKekeDetails(selectedKeke);
-                        confirmKekePayment(selectedKeke);
-                    }
-                }
-                case "3" -> {
-                    BrtBus selectedBrt = chooseBrtFromList();
-                    if (selectedBrt != null) {
-                        printBrtDetails(selectedBrt);
-                        confirmBrtPayment(selectedBrt);
-                    }
-                }
-                default -> printError("Invalid choice, please enter from 0-3");
-            }
-        }
-    }
+    /*=========================================================================
+                        VEHICLE SELECTION & PASSENGER PAYMENTS
+     =========================================================================*/
 
     public static Danfo chooseDanfoFromList() {
         if (danfoList.isEmpty()) {
@@ -611,13 +505,10 @@ public class TransportApplication {
     }
 
     public static void confirmDanfoPayment(Danfo danfo) {
-        print("\t\tDANFO FARE PAYMENT");
-        print();
+        println("\t\tDANFO FARE PAYMENT");
         try {
             println("Fare Price is ₦" + danfo.getFarePrice());
-            println("Enter 'yes' to confirm boarding & cash payment:");
-            String confirm = input.nextLine();
-            print();
+            String confirm = readLine("Enter 'yes' to confirm boarding & cash payment:");
 
             if (confirm.equalsIgnoreCase("yes")) {
                 danfo.setCurrentPassengerCount(danfo.getCurrentPassengerCount() + 1);
@@ -627,23 +518,17 @@ public class TransportApplication {
                 printError("Payment cancelled!");
             }
         } catch (IllegalStateException | IllegalArgumentException error) {
-            print();
+            println();
             printError(error.getMessage());
         }
     }
 
     public static void confirmKekePayment(KekeNapep keke) {
-        print("\t\tKEKE NAPEP FARE PAYMENT");
-        print();
+        println("\t\tKEKE NAPEP FARE PAYMENT");
         try {
             keke.negotiateFare();
-
             double agreedFare = readPositiveDouble("Enter agreed fare amount (₦):", "Invalid amount! Enter an amount greater than 0.");
-
-            print();
-            println("Enter 'yes' to confirm boarding & payment of ₦" + agreedFare + ":");
-            String confirm = input.nextLine();
-            print();
+            String confirm = readLine("Enter 'yes' to confirm boarding & payment of ₦" + agreedFare + ":");
 
             if (confirm.equalsIgnoreCase("yes")) {
                 keke.setCurrentPassengerCount(keke.getCurrentPassengerCount() + 1);
@@ -652,19 +537,16 @@ public class TransportApplication {
                 printError("Payment cancelled!");
             }
         } catch (IllegalArgumentException error) {
-            print();
+            println();
             printError(error.getMessage());
         }
     }
 
     public static void confirmBrtPayment(BrtBus brt) {
-        print("\t\tBRT COWRY CARD PAYMENT");
-        print();
+        println("\t\tBRT COWRY CARD PAYMENT");
         try {
             println("Corridor Route: " + brt.getCorridorRoute());
-            println("Enter 'yes' to confirm boarding & Cowry Card tap:");
-            String confirm = input.nextLine();
-            print();
+            String confirm = readLine("Enter 'yes' to confirm boarding & Cowry Card tap:");
 
             if (confirm.equalsIgnoreCase("yes")) {
                 brt.tapCowryCard();
@@ -674,13 +556,17 @@ public class TransportApplication {
                 printError("Payment cancelled!");
             }
         } catch (IllegalStateException | IllegalArgumentException error) {
-            print();
+            println();
             printError(error.getMessage());
         }
     }
 
+    /*=========================================================================
+                              VEHICLE DETAIL DISPLAYS
+     =========================================================================*/
+
     public static void printDanfoDetails(Danfo danfo) {
-        print();
+        println();
         String details = """
                        DANFO FULL DETAILS
             =============================================
@@ -714,7 +600,7 @@ public class TransportApplication {
     }
 
     public static void printKekeDetails(KekeNapep keke) {
-        print();
+        println();
         String details = """
                      KEKE NAPEP FULL DETAILS
             =============================================
@@ -748,7 +634,7 @@ public class TransportApplication {
     }
 
     public static void printBrtDetails(BrtBus brt) {
-        print();
+        println();
         String details = """
                        BRT BUS FULL DETAILS
             =============================================
@@ -781,27 +667,41 @@ public class TransportApplication {
         print(details);
     }
 
+    /*=========================================================================
+                        INPUT VALIDATION & CONSOLE HELPERS
+     =========================================================================*/
+
+    private static String readMenuChoice(String menu) {
+        return readMenuChoice(menu, "Enter your choice:");
+    }
+
+    private static String readMenuChoice(String menu, String prompt) {
+        println();
+        print(menu);
+        String choice = readLine(prompt);
+        println();
+        return choice;
+    }
+
+    private static String readLine(String prompt) {
+        println();
+        println(prompt);
+        return input.nextLine().trim();
+    }
+
     public static String readNonEmptyString(String prompt) {
         while (true) {
-            print();
-            println(prompt);
-            String value = input.nextLine();
-            try {
-                if (value == null || value.trim().isEmpty()) {
-                    throw new IllegalArgumentException("This field cannot be empty.");
-                }
-                return value.trim();
-            } catch (IllegalArgumentException error) {
-                printError(error.getMessage());
+            String value = readLine(prompt);
+            if (!value.isEmpty()) {
+                return value;
             }
+            printError("This field cannot be empty.");
         }
     }
 
     public static int readInt(String prompt) {
         while (true) {
-            print();
-            println(prompt);
-            String value = input.nextLine();
+            String value = readLine(prompt);
             try {
                 return Integer.parseInt(value);
             } catch (NumberFormatException error) {
@@ -813,64 +713,46 @@ public class TransportApplication {
     public static int readPositiveInt(String prompt, String errorMessage) {
         while (true) {
             int value = readInt(prompt);
-            try {
-                if (value <= 0) {
-                    throw new IllegalArgumentException(errorMessage);
-                }
+            if (value > 0) {
                 return value;
-            } catch (IllegalArgumentException error) {
-                printError(error.getMessage());
             }
+            printError(errorMessage);
         }
     }
 
     public static int readNonNegativeInt(String prompt, String errorMessage) {
         while (true) {
             int value = readInt(prompt);
-            try {
-                if (value < 0) {
-                    throw new IllegalArgumentException(errorMessage);
-                }
+            if (value >= 0) {
                 return value;
-            } catch (IllegalArgumentException error) {
-                printError(error.getMessage());
             }
+            printError(errorMessage);
         }
     }
 
     public static int readKekeWheels(String prompt) {
         while (true) {
             int wheels = readInt(prompt);
-            try {
-                if (wheels != 3) {
-                    throw new IllegalArgumentException("A standard Keke Napep must have 3 wheels.");
-                }
+            if (wheels == 3) {
                 return wheels;
-            } catch (IllegalArgumentException error) {
-                printError(error.getMessage());
             }
+            printError("A standard Keke Napep must have 3 wheels.");
         }
     }
 
     public static int readPassengerCount(String prompt, int maxCapacity) {
         while (true) {
             int passengers = readInt(prompt);
-            try {
-                if (passengers < 0 || passengers > maxCapacity) {
-                    throw new IllegalArgumentException("Invalid passenger count: must be between 0 and " + maxCapacity + ".");
-                }
+            if (passengers >= 0 && passengers <= maxCapacity) {
                 return passengers;
-            } catch (IllegalArgumentException error) {
-                printError(error.getMessage());
             }
+            printError("Invalid passenger count: must be between 0 and " + maxCapacity + ".");
         }
     }
 
     public static double readDouble(String prompt) {
         while (true) {
-            print();
-            println(prompt);
-            String value = input.nextLine();
+            String value = readLine(prompt);
             try {
                 return Double.parseDouble(value);
             } catch (NumberFormatException error) {
@@ -882,71 +764,69 @@ public class TransportApplication {
     public static double readNonNegativeDouble(String prompt, String errorMessage) {
         while (true) {
             double value = readDouble(prompt);
-            try {
-                if (value < 0) {
-                    throw new IllegalArgumentException(errorMessage);
-                }
+            if (value >= 0) {
                 return value;
-            } catch (IllegalArgumentException error) {
-                printError(error.getMessage());
             }
+            printError(errorMessage);
         }
     }
 
     public static double readPositiveDouble(String prompt, String errorMessage) {
         while (true) {
             double value = readDouble(prompt);
-            try {
-                if (value <= 0) {
-                    throw new IllegalArgumentException(errorMessage);
-                }
+            if (value > 0) {
                 return value;
-            } catch (IllegalArgumentException error) {
-                printError(error.getMessage());
             }
+            printError(errorMessage);
         }
     }
 
     public static double readFuelLevel(String prompt) {
         while (true) {
             double fuel = readDouble(prompt);
-            try {
-                if (fuel < 0 || fuel > 100) {
-                    throw new IllegalArgumentException("Fuel level must be between 0 and 100.");
-                }
+            if (fuel >= 0 && fuel <= 100) {
                 return fuel;
-            } catch (IllegalArgumentException error) {
-                printError(error.getMessage());
             }
+            printError("Fuel level must be between 0 and 100.");
         }
     }
 
     public static boolean readSlidingDoorState(String prompt, double currentSpeed) {
         while (true) {
             boolean isOpen = readBoolean(prompt);
-            try {
-                if (isOpen && currentSpeed > 5.0) {
-                    throw new IllegalStateException("Unsafe action: Cannot open sliding door while moving fast!");
-                }
+            if (!isOpen || currentSpeed <= 5.0) {
                 return isOpen;
-            } catch (IllegalStateException error) {
-                printError(error.getMessage());
             }
+            printError("Unsafe action: Cannot open sliding door while moving fast!");
         }
     }
 
     public static boolean readBoolean(String prompt) {
         while (true) {
-            print();
-            println(prompt);
-            String value = input.nextLine().trim();
+            String value = readLine(prompt);
             if (value.equalsIgnoreCase("yes") || value.equalsIgnoreCase("true")) {
                 return true;
-            } else if (value.equalsIgnoreCase("no") || value.equalsIgnoreCase("false")) {
-                return false;
-            } else {
-                printError("Error! Please enter 'yes' or 'no'!");
             }
+            if (value.equalsIgnoreCase("no") || value.equalsIgnoreCase("false")) {
+                return false;
+            }
+            printError("Error! Please enter 'yes' or 'no'!");
         }
+    }
+
+    public static void print(Object printOut) {
+        System.out.print(printOut);
+    }
+
+    public static void println() {
+        System.out.println();
+    }
+
+    public static void println(Object printOut) {
+        System.out.println(printOut);
+    }
+
+    public static void printError(Object printOut) {
+        System.err.println(printOut);
     }
 }
