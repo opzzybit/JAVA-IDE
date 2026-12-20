@@ -177,7 +177,7 @@ public class BankApplication {
 
             bank.login(accountNumber, pin);
             print();
-            println("Login Successful!");
+            println("Login Successful! Welcome, " + bank.getLoggedInAccountName() + "!");
         }
         catch (IllegalArgumentException | SecurityException error) {
             print();

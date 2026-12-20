@@ -1,51 +1,68 @@
-public class Account  {
+public class Account {
+    private long accountNumber;
+    private String name;
+    private int balance;
+    private int transactionPin;
 
-private int balance;
-private int transactionPin;
+    public Account(long accountNumber, String name, int defaultPin) {
+        validatePinFormat(defaultPin);
+        this.accountNumber = accountNumber;
+        this.name = name;
+        this.transactionPin = defaultPin;
+        this.balance = 0;
+    }
 
+    public long getAccountNumber() {
+        return accountNumber;
+    }
 
-public void deposit(int amount){
-    balance = balance + amount;
+    public String getName() {
+        return name;
+    }
+
+    private void validatePinFormat(int pin) {
+        if (pin < 1000 || pin > 9999) {
+            throw new IllegalArgumentException("PIN must be 4 digits");
+        }
+    }
+
+    public void verifyPin(int pin) {
+        validatePinFormat(pin);
+        if (this.transactionPin != pin) {
+            throw new SecurityException("Invalid PIN");
+        }
+    }
+
+    public void deposit(int amount) {
+        if (amount > 0) {
+            balance = balance + amount;
+        }
+    }
+
+    public void deposit(int amount, int pin) {
+        verifyPin(pin);
+        deposit(amount);
+    }
+
+    private void withdraw(int amount) {
+        if (amount > 0 && amount <= balance) {
+            balance = balance - amount;
+        }
+    }
+
+    public void withdraw(int amount, int pin) {
+        verifyPin(pin);
+        withdraw(amount);
+    }
+
+    public void changeTransactionPin(int oldPin, int newPin) {
+        verifyPin(oldPin);
+        validatePinFormat(newPin);
+        this.transactionPin = newPin;
+    }
+
+    public int getBalance(int pin) {
+        verifyPin(pin);
+        return balance;
+    }
 }
-
-public void withdraw(int amount){
-    balance = balance - amount;
-}
-
-public void insufficientFund(int amount){
-    int accountbalance = 0;
-    this.balance += accountbalance;
-
-    if (amount > balance) accountbalance += balance;
-
-    else balance = balance + amount;
-}
-
-public void negativeInput(int amount){
-    int accountbalance = 0;
-    this.balance += accountbalance;
-
-    if (amount < 0) accountbalance += balance;
-
-    else balance = balance + amount;
-}
-
-public void setTransactionPin(int pin){
-
-    transactionPin = pin + transactionPin;
-}
-public void changeTransactionPin(int number){
-    transactionPin = number;
-}
-
-
-public int getTransactionPin() {
-    return transactionPin;
-}
-
-public int getBalance(){
-    return balance;
-}
-}
-
-

@@ -1,139 +1,88 @@
 import java.util.ArrayList;
+
 public class Bank {
+    private ArrayList<Account> accounts;
+    private long nextAccountNumber = 2000000001L;
+    private Account loggedInAccount;
 
-        private ArrayList<Account> accounts;
-        private ArrayList<Long> accountNumbers;
-        private long nextAccountNumber = 2000000001L;
-        private Account loggedInAccount;
+    public Bank() {
+        accounts = new ArrayList<>();
+    }
 
-        public Bank() {
-            accounts = new ArrayList<>();
-            accountNumbers = new ArrayList<>();
-        }
+    public int getNumberOfAccounts() {
+        return accounts.size();
+    }
 
-        public int getNumberOfAccounts() {
-            return accounts.size();
-        }
+    public long register(String name, int defaultPin) {
+        long accountNumber = nextAccountNumber;
+        accounts.add(new Account(accountNumber, name, defaultPin));
+        nextAccountNumber++;
+        return accountNumber;
+    }
 
-        private void validatePin(int pin) {
-            if (pin < 1000 || pin > 9999) {
-                throw new IllegalArgumentException("PIN must be 4 digits");
+    private Account findAccount(long accountNumber) {
+        for (Account account : accounts) {
+            if (account.getAccountNumber() == accountNumber) {
+                return account;
             }
         }
+        throw new IllegalArgumentException("Account number not found");
+    }
 
-        public long register(String name, int defaultPin) {
-            validatePin(defaultPin);
+    public void login(long accountNumber, int pin) {
+        Account targetAccount = findAccount(accountNumber);
+        targetAccount.verifyPin(pin);
+        loggedInAccount = targetAccount;
+    }
 
-            long accountNumber = nextAccountNumber++;
+    public void logout() {
+        loggedInAccount = null;
+    }
 
-            Account account = new Account();
-            account.changeTransactionPin(defaultPin);
-
-            accounts.add(account);
-            accountNumbers.add(accountNumber);
-
-            return accountNumber;
-        }
-
-        private Account findAccount(long accountNumber) {
-            for (int i = 0; i < accountNumbers.size(); i++) {
-                if (accountNumbers.get(i) == accountNumber) {
-                    return accounts.get(i);
-                }
-            }
-            throw new IllegalArgumentException("Account number not found");
-        }
-
-        public void login(long accountNumber, int pin) {
-            validatePin(pin);
-            Account account = findAccount(accountNumber);
-
-            if (account.getTransactionPin() != pin) {
-                throw new SecurityException("Invalid PIN");
-            }
-
-            loggedInAccount = account;
-        }
-
-        public void logout() {
-            loggedInAccount = null;
-        }
-
-        private void verifyLoggedIn() {
-            if (loggedInAccount == null) {
-                throw new IllegalStateException("Please log in first");
-            }
-        }
-
-    public void deposit(int amount, int pin) {
-        verifyLoggedIn();
-        validatePin(pin);
-
-        if (loggedInAccount.getTransactionPin() != pin) {
-            throw new SecurityException("Invalid PIN");
-        }
-
-        if (amount > 0) {
-            loggedInAccount.deposit(amount);
+    private void verifyLoggedIn() {
+        if (loggedInAccount == null) {
+            throw new IllegalStateException("Please log in first");
         }
     }
 
-        public void withdraw(int amount, int pin) {
-            verifyLoggedIn();
-            validatePin(pin);
+    public String getLoggedInAccountName() {
+        verifyLoggedIn();
+        return loggedInAccount.getName();
+    }
 
-            if (loggedInAccount.getTransactionPin() != pin) {
-                throw new SecurityException("Invalid PIN");
-            }
+    public void deposit(int amount, int pin) {
+        verifyLoggedIn();
+        loggedInAccount.deposit(amount, pin);
+    }
 
-            if (amount > 0 && amount <= loggedInAccount.getBalance()) {
-                loggedInAccount.withdraw(amount);
-            }
+    public void withdraw(int amount, int pin) {
+        verifyLoggedIn();
+        loggedInAccount.withdraw(amount, pin);
+    }
+
+    public int checkBalance(int pin) {
+        verifyLoggedIn();
+        return loggedInAccount.getBalance(pin);
+    }
+
+    public void transfer(long receiver, int amount, int pin) {
+        verifyLoggedIn();
+        Account receiverAccount = findAccount(receiver);
+
+        if (receiverAccount == loggedInAccount) {
+            throw new IllegalArgumentException("Cannot transfer to your own account");
         }
 
-        public int checkBalance(int pin) {
-            verifyLoggedIn();
-            validatePin(pin);
+        int balanceBefore = loggedInAccount.getBalance(pin);
 
-            if (loggedInAccount.getTransactionPin() != pin) {
-                throw new SecurityException("Invalid PIN");
-            }
-
-            return loggedInAccount.getBalance();
+        if (amount > 0 && amount <= balanceBefore) {
+            loggedInAccount.withdraw(amount, pin);
+            receiverAccount.deposit(amount);
         }
+    }
 
-        public void transfer(long receiver, int amount, int pin) {
-            verifyLoggedIn();
-            validatePin(pin);
-
-            Account receiverAccount = findAccount(receiver);
-
-            if (receiverAccount == loggedInAccount) {
-                throw new IllegalArgumentException("Cannot transfer to your own account");
-            }
-
-            if (loggedInAccount.getTransactionPin() != pin) {
-                throw new SecurityException("Invalid PIN");
-            }
-
-            if (amount > 0 && amount <= loggedInAccount.getBalance()) {
-                loggedInAccount.withdraw(amount);
-                receiverAccount.deposit(amount);
-            }
-        }
-
-        public void changePin(int oldPin, int newPin) {
-            verifyLoggedIn();
-            validatePin(oldPin);
-            validatePin(newPin);
-
-            if (loggedInAccount.getTransactionPin() != oldPin) {
-                throw new SecurityException("Invalid PIN");
-            }
-
-            loggedInAccount.changeTransactionPin(newPin);
-        }
+    public void changePin(int oldPin, int newPin) {
+        verifyLoggedIn();
+        loggedInAccount.changeTransactionPin(oldPin, newPin);
+    }
 }
-
-
-
