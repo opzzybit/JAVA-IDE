@@ -26,7 +26,7 @@ public class Bank {
                 return account;
             }
         }
-        throw new IllegalArgumentException("Account number not found");
+        throw new AccountNotFoundException("Account number not found");
     }
 
     public void login(long accountNumber, int pin) {
@@ -73,12 +73,8 @@ public class Bank {
             throw new IllegalArgumentException("Cannot transfer to your own account");
         }
 
-        int balanceBefore = loggedInAccount.getBalance(pin);
-
-        if (amount > 0 && amount <= balanceBefore) {
-            loggedInAccount.withdraw(amount, pin);
-            receiverAccount.deposit(amount);
-        }
+        loggedInAccount.withdraw(amount, pin);
+        receiverAccount.deposit(amount);
     }
 
     public void changePin(int oldPin, int newPin) {

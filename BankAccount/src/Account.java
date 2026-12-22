@@ -22,21 +22,22 @@ public class Account {
 
     private void validatePinFormat(int pin) {
         if (pin < 1000 || pin > 9999) {
-            throw new IllegalArgumentException("PIN must be 4 digits");
+            throw new InvalidPinException("PIN must be 4 digits");
         }
     }
 
     public void verifyPin(int pin) {
         validatePinFormat(pin);
         if (this.transactionPin != pin) {
-            throw new SecurityException("Invalid PIN");
+            throw new InvalidPinException("Invalid PIN");
         }
     }
 
     public void deposit(int amount) {
-        if (amount > 0) {
-            balance = balance + amount;
+        if (amount <= 0) {
+            throw new InvalidAmountException("Amount must be greater than zero");
         }
+        balance = balance + amount;
     }
 
     public void deposit(int amount, int pin) {
@@ -45,9 +46,13 @@ public class Account {
     }
 
     private void withdraw(int amount) {
-        if (amount > 0 && amount <= balance) {
-            balance = balance - amount;
+        if (amount <= 0) {
+            throw new InvalidAmountException("Amount must be greater than zero");
         }
+        if (amount > balance) {
+            throw new InsufficientFundsException("Insufficient funds");
+        }
+        balance = balance - amount;
     }
 
     public void withdraw(int amount, int pin) {

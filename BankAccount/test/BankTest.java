@@ -43,122 +43,69 @@ public class BankTest {
     }
 
     @Test
-    public void testThatIfUserRegistersWithLessThan4DigitPin_ItThrowsAnException() {
-        try {
-            bank.register("Opzzy", 123);
-            assertEquals(0, bank.getNumberOfAccounts());
-        }
-        catch (IllegalArgumentException error) {
-            System.err.println(error.getMessage());
-        }
+    public void testThatIfUserRegistersWithLessThan4DigitPin_ItThrowsInvalidPinException() {
+        assertThrows(InvalidPinException.class, () -> bank.register("Opzzy", 123));
+        assertEquals(0, bank.getNumberOfAccounts());
     }
 
     @Test
-    public void testThatIfUserRegistersWithMoreThan4DigitPin_ItThrowsAnException() {
-        try {
-            bank.register("Opeyemi", 12345);
-            assertEquals(0, bank.getNumberOfAccounts());
-        }
-        catch (IllegalArgumentException error) {
-            System.err.println(error.getMessage());
-        }
+    public void testThatIfUserRegistersWithMoreThan4DigitPin_ItThrowsInvalidPinException() {
+        assertThrows(InvalidPinException.class, () -> bank.register("Opeyemi", 12345));
+        assertEquals(0, bank.getNumberOfAccounts());
     }
 
     @Test
-    public void testThatIfUserRegistersWithNegativePin_ItThrowsAnException() {
-        try {
-            bank.register("Precious", -1234);
-            assertEquals(0, bank.getNumberOfAccounts());
-        }
-        catch (IllegalArgumentException error) {
-            System.err.println(error.getMessage());
-        }
+    public void testThatIfUserRegistersWithNegativePin_ItThrowsInvalidPinException() {
+        assertThrows(InvalidPinException.class, () -> bank.register("Precious", -1234));
+        assertEquals(0, bank.getNumberOfAccounts());
     }
 
     @Test
-    public void testThatIfUserLogsInWithNonExistentAccount_ItThrowsAnException() {
-        try {
-            bank.register("Opzzy", 1234);
-            assertEquals(1, bank.getNumberOfAccounts());
-
-            bank.login(2000000099L, 1234);
-        }
-        catch (IllegalArgumentException error) {
-            System.err.println(error.getMessage());
-        }
+    public void testThatIfUserLogsInWithNonExistentAccount_ItThrowsAccountNotFoundException() {
+        bank.register("Opzzy", 1234);
+        assertThrows(AccountNotFoundException.class, () -> bank.login(2000000099L, 1234));
     }
 
     @Test
-    public void testThatIfUserLogsInWithWrongPin_ItThrowsAnException() {
-        try {
-            long accountNumber = bank.register("Opzzy", 1234);
-            bank.login(accountNumber, 4321);
-        }
-        catch (SecurityException error) {
-            System.err.println(error.getMessage());
-        }
+    public void testThatIfUserLogsInWithWrongPin_ItThrowsInvalidPinException() {
+        long accountNumber = bank.register("Opzzy", 1234);
+        assertThrows(InvalidPinException.class, () -> bank.login(accountNumber, 4321));
     }
 
     @Test
-    public void testThatIfUserLogsInWithNon4DigitPin_ItThrowsAnException() {
-        try {
-            long accountNumber = bank.register("Opzzy", 1234);
-            bank.login(accountNumber, 12);
-        }
-        catch (IllegalArgumentException error) {
-            System.err.println(error.getMessage());
-        }
+    public void testThatIfUserLogsInWithNon4DigitPin_ItThrowsInvalidPinException() {
+        long accountNumber = bank.register("Opzzy", 1234);
+        assertThrows(InvalidPinException.class, () -> bank.login(accountNumber, 12));
     }
 
     @Test
-    public void testThatIfUserDepositsBeforeLogin_ItThrowsAnException() {
-        try {
-            bank.register("Opzzy", 1234);
-            bank.deposit(5_000, 1234);
-        }
-        catch (IllegalStateException error) {
-            System.err.println(error.getMessage());
-        }
+    public void testThatIfUserDepositsBeforeLogin_ItThrowsIllegalStateException() {
+        bank.register("Opzzy", 1234);
+        assertThrows(IllegalStateException.class, () -> bank.deposit(5_000, 1234));
     }
 
     @Test
-    public void testThatIfUserWithdrawsBeforeLogin_ItThrowsAnException() {
-        try {
-            bank.register("Opzzy", 1234);
-            bank.withdraw(2_000, 1234);
-        }
-        catch (IllegalStateException error) {
-            System.err.println(error.getMessage());
-        }
+    public void testThatIfUserWithdrawsBeforeLogin_ItThrowsIllegalStateException() {
+        bank.register("Opzzy", 1234);
+        assertThrows(IllegalStateException.class, () -> bank.withdraw(2_000, 1234));
     }
 
     @Test
-    public void testThatIfUserTransfersBeforeLogin_ItThrowsAnException() {
-        try {
-            bank.register("Opzzy", 1234);
-            long receiverAccount = bank.register("Opeyemi", 5678);
-
-            bank.transfer(receiverAccount, 1_000, 1234);
-        }
-        catch (IllegalStateException error) {
-            System.err.println(error.getMessage());
-        }
+    public void testThatIfUserTransfersBeforeLogin_ItThrowsIllegalStateException() {
+        bank.register("Opzzy", 1234);
+        long receiverAccount = bank.register("Opeyemi", 5678);
+        assertThrows(IllegalStateException.class, () -> bank.transfer(receiverAccount, 1_000, 1234));
     }
 
     @Test
-    public void testThatIfUserLogsOut_AndTriesToCheckBalance_ItThrowsAnException() {
-        try {
-            long accountNumber = bank.register("Opzzy", 1234);
-            bank.login(accountNumber, 1234);
-            bank.deposit(5_000, 1234);
-            assertEquals(5_000, bank.checkBalance(1234));
+    public void testThatIfUserLogsOut_AndTriesToCheckBalance_ItThrowsIllegalStateException() {
+        long accountNumber = bank.register("Opzzy", 1234);
+        bank.login(accountNumber, 1234);
+        bank.deposit(5_000, 1234);
+        assertEquals(5_000, bank.checkBalance(1234));
 
-            bank.logout();
-            bank.checkBalance(1234);
-        }
-        catch (IllegalStateException error) {
-            System.err.println(error.getMessage());
-        }
+        bank.logout();
+        assertThrows(IllegalStateException.class, () -> bank.checkBalance(1234));
     }
 
     @Test
@@ -172,46 +119,32 @@ public class BankTest {
     }
 
     @Test
-    public void testThatIfUserDepositsWithWrongPin_ItThrowsAnException() {
-        try {
-            long accountNumber = bank.register("Opzzy", 1234);
-            bank.login(accountNumber, 1234);
+    public void testThatIfUserDepositsWithWrongPin_ItThrowsInvalidPinException() {
+        long accountNumber = bank.register("Opzzy", 1234);
+        bank.login(accountNumber, 1234);
 
-            bank.deposit(5_000, 9999);
-            assertEquals(0, bank.checkBalance(1234));
-        }
-        catch (SecurityException error) {
-            System.err.println(error.getMessage());
-        }
+        assertThrows(InvalidPinException.class, () -> bank.deposit(5_000, 9999));
+        assertEquals(0, bank.checkBalance(1234));
     }
 
     @Test
-    public void testThatNegativeOrZeroDepositDoesNotWork_ItReturnsTheBalance() {
+    public void testThatIfUserDepositsNegativeOrZeroAmount_ItThrowsInvalidAmountException() {
         long accountNumber = bank.register("Opzzy", 2000);
         bank.login(accountNumber, 2000);
-
         bank.deposit(5_000, 2000);
-        assertEquals(5_000, bank.checkBalance(2000));
 
-        bank.deposit(-1_000, 2000);
-        assertEquals(5_000, bank.checkBalance(2000));
-
-        bank.deposit(0, 2000);
+        assertThrows(InvalidAmountException.class, () -> bank.deposit(-1_000, 2000));
+        assertThrows(InvalidAmountException.class, () -> bank.deposit(0, 2000));
         assertEquals(5_000, bank.checkBalance(2000));
     }
 
     @Test
-    public void testThatIfUserChecksBalanceWithWrongPin_ItThrowsAnException() {
-        try {
-            long accountNumber = bank.register("Opzzy", 1234);
-            bank.login(accountNumber, 1234);
-            bank.deposit(5_000, 1234);
+    public void testThatIfUserChecksBalanceWithWrongPin_ItThrowsInvalidPinException() {
+        long accountNumber = bank.register("Opzzy", 1234);
+        bank.login(accountNumber, 1234);
+        bank.deposit(5_000, 1234);
 
-            bank.checkBalance(9999);
-        }
-        catch (SecurityException error) {
-            System.err.println(error.getMessage());
-        }
+        assertThrows(InvalidPinException.class, () -> bank.checkBalance(9999));
     }
 
     @Test
@@ -237,43 +170,34 @@ public class BankTest {
     }
 
     @Test
-    public void testForInsufficientFunds() {
+    public void testThatIfWithdrawalExceedsBalance_ItThrowsInsufficientFundsException() {
         long accountNumber = bank.register("Precious", 2008);
         bank.login(accountNumber, 2008);
-
         bank.deposit(5_000, 2008);
-        assertEquals(5_000, bank.checkBalance(2008));
 
-        bank.withdraw(9_000, 2008);
+        assertThrows(InsufficientFundsException.class, () -> bank.withdraw(9_000, 2008));
         assertEquals(5_000, bank.checkBalance(2008));
     }
 
     @Test
-    public void testThatNegativeOrZeroWithdrawalDoesNotWork_ItReturnsTheBalance() {
+    public void testThatIfUserWithdrawsNegativeOrZeroAmount_ItThrowsInvalidAmountException() {
         long accountNumber = bank.register("Precious", 2000);
         bank.login(accountNumber, 2000);
-
         bank.deposit(5_000, 2000);
-        bank.withdraw(-1_000, 2000);
-        assertEquals(5_000, bank.checkBalance(2000));
 
-        bank.withdraw(0, 2000);
+        assertThrows(InvalidAmountException.class, () -> bank.withdraw(-1_000, 2000));
+        assertThrows(InvalidAmountException.class, () -> bank.withdraw(0, 2000));
         assertEquals(5_000, bank.checkBalance(2000));
     }
 
     @Test
-    public void testThatIfUserWithdrawsWithWrongPin_ItThrowsAnException() {
-        try {
-            long accountNumber = bank.register("Precious", 1234);
-            bank.login(accountNumber, 1234);
-            bank.deposit(5_000, 1234);
+    public void testThatIfUserWithdrawsWithWrongPin_ItThrowsInvalidPinException() {
+        long accountNumber = bank.register("Precious", 1234);
+        bank.login(accountNumber, 1234);
+        bank.deposit(5_000, 1234);
 
-            bank.withdraw(2_000, 9999);
-            assertEquals(5_000, bank.checkBalance(1234));
-        }
-        catch (SecurityException error) {
-            System.err.println(error.getMessage());
-        }
+        assertThrows(InvalidPinException.class, () -> bank.withdraw(2_000, 9999));
+        assertEquals(5_000, bank.checkBalance(1234));
     }
 
     @Test
@@ -294,113 +218,88 @@ public class BankTest {
     }
 
     @Test
-    public void testThatIfUserTriesToTransferToTheirOwnAccount_ItThrowsAnException() {
-        try {
-            long accountNumber = bank.register("Opzzy", 1234);
-            bank.login(accountNumber, 1234);
-            bank.deposit(10_000, 1234);
+    public void testThatIfUserTriesToTransferToTheirOwnAccount_ItThrowsIllegalArgumentException() {
+        long accountNumber = bank.register("Opzzy", 1234);
+        bank.login(accountNumber, 1234);
+        bank.deposit(10_000, 1234);
 
-            bank.transfer(accountNumber, 2_000, 1234);
-            assertEquals(10_000, bank.checkBalance(1234));
-        }
-        catch (IllegalArgumentException error) {
-            System.err.println(error.getMessage());
-        }
+        assertThrows(IllegalArgumentException.class, () -> bank.transfer(accountNumber, 2_000, 1234));
+        assertEquals(10_000, bank.checkBalance(1234));
     }
 
     @Test
-    public void testThatIfUserTransfersToNonExistentAccount_ItThrowsAnException() {
-        try {
-            long senderAccount = bank.register("Opeyemi", 1234);
-            bank.login(senderAccount, 1234);
-            bank.deposit(10_000, 1234);
+    public void testThatIfUserTransfersToNonExistentAccount_ItThrowsAccountNotFoundException() {
+        long senderAccount = bank.register("Opeyemi", 1234);
+        bank.login(senderAccount, 1234);
+        bank.deposit(10_000, 1234);
 
-            bank.transfer(2000000099L, 3_000, 1234);
-            assertEquals(10_000, bank.checkBalance(1234));
-        }
-        catch (IllegalArgumentException error) {
-            System.err.println(error.getMessage());
-        }
+        assertThrows(AccountNotFoundException.class, () -> bank.transfer(2000000099L, 3_000, 1234));
+        assertEquals(10_000, bank.checkBalance(1234));
     }
 
     @Test
-    public void testThatTransferWithInsufficientFundsOrNegativeAmountDoesNotWork() {
+    public void testThatIfTransferExceedsBalance_ItThrowsInsufficientFundsException() {
         long senderAccount = bank.register("Opeyemi", 1234);
         long receiverAccount = bank.register("Precious", 5678);
 
         bank.login(senderAccount, 1234);
         bank.deposit(5_000, 1234);
 
-        bank.transfer(receiverAccount, 8_000, 1234);
+        assertThrows(InsufficientFundsException.class, () -> bank.transfer(receiverAccount, 8_000, 1234));
         assertEquals(5_000, bank.checkBalance(1234));
+    }
 
-        bank.transfer(receiverAccount, -2_000, 1234);
+    @Test
+    public void testThatIfTransferAmountIsNegative_ItThrowsInvalidAmountException() {
+        long senderAccount = bank.register("Opeyemi", 1234);
+        long receiverAccount = bank.register("Precious", 5678);
+
+        bank.login(senderAccount, 1234);
+        bank.deposit(5_000, 1234);
+
+        assertThrows(InvalidAmountException.class, () -> bank.transfer(receiverAccount, -2_000, 1234));
         assertEquals(5_000, bank.checkBalance(1234));
-
-        bank.logout();
-        bank.login(receiverAccount, 5678);
-        assertEquals(0, bank.checkBalance(5678));
     }
 
     @Test
-    public void testThatIfUserTransfersWithWrongPin_ItThrowsAnException() {
-        try {
-            long senderAccount = bank.register("Opzzy", 1234);
-            long receiverAccount = bank.register("Precious", 5678);
+    public void testThatIfUserTransfersWithWrongPin_ItThrowsInvalidPinException() {
+        long senderAccount = bank.register("Opzzy", 1234);
+        long receiverAccount = bank.register("Precious", 5678);
 
-            bank.login(senderAccount, 1234);
-            bank.deposit(5_000, 1234);
+        bank.login(senderAccount, 1234);
+        bank.deposit(5_000, 1234);
 
-            bank.transfer(receiverAccount, 2_000, 9999);
-            assertEquals(5_000, bank.checkBalance(1234));
-        }
-        catch (SecurityException error) {
-            System.err.println(error.getMessage());
-        }
+        assertThrows(InvalidPinException.class, () -> bank.transfer(receiverAccount, 2_000, 9999));
+        assertEquals(5_000, bank.checkBalance(1234));
     }
 
     @Test
-    public void testThatTransactionPinCanBeChanged_AndOldPinThrowsAnException() {
-        try {
-            long accountNumber = bank.register("Precious", 2008);
-            bank.login(accountNumber, 2008);
+    public void testThatTransactionPinCanBeChanged_AndOldPinThrowsInvalidPinException() {
+        long accountNumber = bank.register("Precious", 2008);
+        bank.login(accountNumber, 2008);
 
-            bank.changePin(2008, 3478);
-            assertEquals(0, bank.checkBalance(3478));
+        bank.changePin(2008, 3478);
+        assertEquals(0, bank.checkBalance(3478));
 
-            bank.checkBalance(2008);
-        }
-        catch (SecurityException error) {
-            System.err.println(error.getMessage());
-        }
+        assertThrows(InvalidPinException.class, () -> bank.checkBalance(2008));
     }
 
     @Test
-    public void testThatIfUserChangesPinWithWrongOldPin_ItThrowsAnException() {
-        try {
-            long accountNumber = bank.register("Precious", 2008);
-            bank.login(accountNumber, 2008);
+    public void testThatIfUserChangesPinWithWrongOldPin_ItThrowsInvalidPinException() {
+        long accountNumber = bank.register("Precious", 2008);
+        bank.login(accountNumber, 2008);
 
-            bank.changePin(1111, 3478);
-            assertEquals(0, bank.checkBalance(2008));
-        }
-        catch (SecurityException error) {
-            System.err.println(error.getMessage());
-        }
+        assertThrows(InvalidPinException.class, () -> bank.changePin(1111, 3478));
+        assertEquals(0, bank.checkBalance(2008));
     }
 
     @Test
-    public void testThatIfUserChangesPinToNon4DigitPin_ItThrowsAnException() {
-        try {
-            long accountNumber = bank.register("Precious", 2008);
-            bank.login(accountNumber, 2008);
+    public void testThatIfUserChangesPinToNon4DigitPin_ItThrowsInvalidPinException() {
+        long accountNumber = bank.register("Precious", 2008);
+        bank.login(accountNumber, 2008);
 
-            bank.changePin(2008, 999);
-            assertEquals(0, bank.checkBalance(2008));
-        }
-        catch (IllegalArgumentException error) {
-            System.err.println(error.getMessage());
-        }
+        assertThrows(InvalidPinException.class, () -> bank.changePin(2008, 999));
+        assertEquals(0, bank.checkBalance(2008));
     }
 
     @Test
@@ -420,7 +319,7 @@ public class BankTest {
         bank.deposit(1_000, 1111);
         assertEquals(9_000, bank.checkBalance(1111));
 
-        bank.deposit(-8_000, 1111);
+        assertThrows(InvalidAmountException.class, () -> bank.deposit(-8_000, 1111));
         assertEquals(9_000, bank.checkBalance(1111));
 
         bank.transfer(opeyemiAccount, 4_800, 1111);
