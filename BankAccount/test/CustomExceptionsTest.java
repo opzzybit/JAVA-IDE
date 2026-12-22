@@ -19,8 +19,27 @@ public class CustomExceptionsTest {
     }
 
     @Test
-    public void testThatInvalidAmountExceptionStoresMessageAndExtendsRuntimeException() {
+    public void testThatInvalidAmountExceptionExists() {
         assertNotNull(invalidAmountException);
+    }
+
+    @Test
+    public void testThatInsufficientFundsExceptionExists() {
+        assertNotNull(insufficientFundsException);
+    }
+
+    @Test
+    public void testThatInvalidPinExceptionExists() {
+        assertNotNull(invalidPinException);
+    }
+
+    @Test
+    public void testThatAccountNotFoundExceptionExists() {
+        assertNotNull(accountNotFoundException);
+    }
+
+    @Test
+    public void testThatInvalidAmountExceptionStoresMessageAndExtendsRuntimeException() {
         assertEquals("Amount must be greater than zero", invalidAmountException.getMessage());
         assertTrue(invalidAmountException instanceof RuntimeException);
     }
@@ -35,7 +54,6 @@ public class CustomExceptionsTest {
 
     @Test
     public void testThatInsufficientFundsExceptionStoresMessageAndExtendsRuntimeException() {
-        assertNotNull(insufficientFundsException);
         assertEquals("Insufficient funds", insufficientFundsException.getMessage());
         assertTrue(insufficientFundsException instanceof RuntimeException);
     }
@@ -50,7 +68,6 @@ public class CustomExceptionsTest {
 
     @Test
     public void testThatInvalidPinExceptionStoresMessageAndExtendsRuntimeException() {
-        assertNotNull(invalidPinException);
         assertEquals("Invalid PIN", invalidPinException.getMessage());
         assertTrue(invalidPinException instanceof RuntimeException);
     }
@@ -65,7 +82,6 @@ public class CustomExceptionsTest {
 
     @Test
     public void testThatAccountNotFoundExceptionStoresMessageAndExtendsRuntimeException() {
-        assertNotNull(accountNotFoundException);
         assertEquals("Account number not found", accountNotFoundException.getMessage());
         assertTrue(accountNotFoundException instanceof RuntimeException);
     }
