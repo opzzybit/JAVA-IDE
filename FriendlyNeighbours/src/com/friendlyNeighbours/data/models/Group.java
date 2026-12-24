@@ -1,3 +1,7 @@
+package com.friendlyNeighbours.data.models;
+
+import com.friendlyNeighbours.exceptions.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,7 +13,7 @@ public class Group {
 
     public Group(int groupId, String groupName) {
         if (groupName == null || groupName.trim().isEmpty()) {
-            throw new InvalidInputException("Group name cannot be empty.");
+            throw new InvalidInputException("com.friendlyNeighbours.data.models.Group name cannot be empty.");
         }
         this.groupId = groupId;
         this.groupName = groupName;
@@ -35,13 +39,13 @@ public class Group {
 
     public void addMember(Neighbor neighbor) {
         if (neighbor == null) {
-            throw new InvalidInputException("Neighbor cannot be null.");
+            throw new InvalidInputException("com.friendlyNeighbours.data.models.Neighbor cannot be null.");
         }
         if (!neighbor.isVerified()) {
-            throw new UnverifiedNeighborException("Neighbor identity must be verified before joining a group.");
+            throw new UnverifiedNeighborException("com.friendlyNeighbours.data.models.Neighbor identity must be verified before joining a group.");
         }
         if (members.contains(neighbor)) {
-            throw new InvalidInputException("Neighbor is already a member of this group.");
+            throw new InvalidInputException("com.friendlyNeighbours.data.models.Neighbor is already a member of this group.");
         }
         members.add(neighbor);
     }

@@ -1,3 +1,8 @@
+package com.friendlyNeighbours.services;
+
+import com.friendlyNeighbours.data.models.*;
+import com.friendlyNeighbours.exceptions.*;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -102,7 +107,7 @@ public class FriendlyNeighboursTest {
 
     @Test
     public void testThatAdminAndNeighborManageBillsDifferently() {
-        assertEquals("GroupAdmin Opzzy managing and auditing group-wide bills.", admin.manageBills());
-        assertEquals("Neighbor Opeyemi viewing personal bills.", neighborOne.manageBills());
+        assertEquals("com.friendlyNeighbours.data.models.GroupAdmin Opzzy managing and auditing group-wide bills.", admin.manageBills());
+        assertEquals("com.friendlyNeighbours.data.models.Neighbor Opeyemi viewing personal bills.", neighborOne.manageBills());
     }
 }

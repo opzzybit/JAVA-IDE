@@ -1,3 +1,6 @@
+package com.friendlyNeighbours.data.models;
+
+import com.friendlyNeighbours.exceptions.*;
 import java.time.LocalDate;
 
 public class Reminder {
@@ -8,10 +11,10 @@ public class Reminder {
 
     public Reminder(int reminderId, Neighbor recipient, String message) {
         if (recipient == null) {
-            throw new InvalidInputException("Reminder recipient cannot be null.");
+            throw new InvalidInputException("com.friendlyNeighbours.data.models.Reminder recipient cannot be null.");
         }
         if (message == null || message.trim().isEmpty()) {
-            throw new InvalidInputException("Reminder message cannot be empty.");
+            throw new InvalidInputException("com.friendlyNeighbours.data.models.Reminder message cannot be empty.");
         }
         this.reminderId = reminderId;
         this.recipient = recipient;

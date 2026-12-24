@@ -1,3 +1,5 @@
+package com.friendlyNeighbours.exceptions;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -16,10 +18,10 @@ public class FriendlyNeighboursExceptionsTest {
     public void setUp() {
         invalidInputException = new InvalidInputException("Invalid input provided.");
         invalidCredentialsException = new InvalidCredentialsException("Invalid email or password.");
-        unverifiedNeighborException = new UnverifiedNeighborException("Neighbor identity is not verified.");
+        unverifiedNeighborException = new UnverifiedNeighborException("com.friendlyNeighbours.data.models.Neighbor identity is not verified.");
         invalidAmountException = new InvalidAmountException("Amount must be greater than zero.");
         resourceNotFoundException = new ResourceNotFoundException("Resource not found.");
-        duplicatePaymentException = new DuplicatePaymentException("Payment has already been made.");
+        duplicatePaymentException = new DuplicatePaymentException("com.friendlyNeighbours.data.models.Payment has already been made.");
     }
 
     @Test
@@ -76,7 +78,7 @@ public class FriendlyNeighboursExceptionsTest {
         UnverifiedNeighborException thrown = assertThrows(UnverifiedNeighborException.class, () -> {
             throw unverifiedNeighborException;
         });
-        assertEquals("Neighbor identity is not verified.", thrown.getMessage());
+        assertEquals("com.friendlyNeighbours.data.models.Neighbor identity is not verified.", thrown.getMessage());
     }
 
     @Test
@@ -103,6 +105,6 @@ public class FriendlyNeighboursExceptionsTest {
         DuplicatePaymentException thrown = assertThrows(DuplicatePaymentException.class, () -> {
             throw duplicatePaymentException;
         });
-        assertEquals("Payment has already been made.", thrown.getMessage());
+        assertEquals("com.friendlyNeighbours.data.models.Payment has already been made.", thrown.getMessage());
     }
 }

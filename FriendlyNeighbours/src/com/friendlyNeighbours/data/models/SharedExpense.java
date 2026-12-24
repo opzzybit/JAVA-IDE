@@ -1,3 +1,7 @@
+package com.friendlyNeighbours.data.models;
+
+import com.friendlyNeighbours.exceptions.*;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -54,7 +58,7 @@ public class SharedExpense {
 
     public void splitBill(List<Neighbor> members) {
         if (members == null || members.isEmpty()) {
-            throw new InvalidInputException("Group must have at least one member to split a bill.");
+            throw new InvalidInputException("com.friendlyNeighbours.data.models.Group must have at least one member to split a bill.");
         }
         billSplits.clear();
         double share = totalAmount / members.size();
