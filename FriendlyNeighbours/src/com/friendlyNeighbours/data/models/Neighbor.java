@@ -79,7 +79,7 @@ public class Neighbor {
 
     public void joinGroup(Group group) {
         if (group == null) {
-            throw new ResourceNotFoundException("com.friendlyNeighbours.data.models.Group not found.");
+            throw new ResourceNotFoundException("Group not found.");
         }
         group.addMember(this);
     }
@@ -111,7 +111,7 @@ public class Neighbor {
 
     public void confirmPayment(Payment payment) {
         if (payment == null) {
-            throw new ResourceNotFoundException("com.friendlyNeighbours.data.models.Payment not found.");
+            throw new ResourceNotFoundException("Payment not found.");
         }
         payment.confirm();
     }
@@ -121,6 +121,6 @@ public class Neighbor {
     }
 
     public String manageBills() {
-        return "com.friendlyNeighbours.data.models.Neighbor " + name + " viewing personal bills.";
+        return "Neighbor " + name + " viewing personal bills.";
     }
 }

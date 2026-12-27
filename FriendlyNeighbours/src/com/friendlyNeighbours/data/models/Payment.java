@@ -16,10 +16,10 @@ public class Payment {
             throw new InvalidInputException("Payer and bill split are required.");
         }
         if (amount <= 0) {
-            throw new InvalidAmountException("com.friendlyNeighbours.data.models.Payment amount must be greater than zero.");
+            throw new InvalidAmountException("Payment amount must be greater than zero.");
         }
         if (amount < billSplit.getAmountOwed()) {
-            throw new InvalidAmountException("com.friendlyNeighbours.data.models.Payment amount is less than the amount owed.");
+            throw new InvalidAmountException("Payment amount is less than the amount owed.");
         }
         if (billSplit.isPaid()) {
             throw new DuplicatePaymentException("Bill split is already settled.");
@@ -58,7 +58,7 @@ public class Payment {
 
     public void confirm() {
         if (this.isConfirmed) {
-            throw new DuplicatePaymentException("com.friendlyNeighbours.data.models.Payment has already been confirmed.");
+            throw new DuplicatePaymentException("Payment has already been confirmed.");
         }
         this.isConfirmed = true;
         this.billSplit.markAsPaid();

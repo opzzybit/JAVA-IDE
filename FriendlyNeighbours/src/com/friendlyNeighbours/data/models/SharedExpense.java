@@ -58,7 +58,7 @@ public class SharedExpense {
 
     public void splitBill(List<Neighbor> members) {
         if (members == null || members.isEmpty()) {
-            throw new InvalidInputException("com.friendlyNeighbours.data.models.Group must have at least one member to split a bill.");
+            throw new InvalidInputException("Group must have at least one member to split a bill.");
         }
         billSplits.clear();
         double share = totalAmount / members.size();

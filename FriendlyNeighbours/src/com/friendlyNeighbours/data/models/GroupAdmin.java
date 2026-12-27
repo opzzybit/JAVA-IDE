@@ -25,14 +25,14 @@ public class GroupAdmin extends Neighbor {
 
     public void verifyIdentity(Neighbor neighbor) {
         if (neighbor == null) {
-            throw new ResourceNotFoundException("com.friendlyNeighbours.data.models.Neighbor not found.");
+            throw new ResourceNotFoundException("Neighbor not found.");
         }
         neighbor.setVerified(true);
     }
 
     public List<BillSplit> viewPendingBills(Group group) {
         if (group == null) {
-            throw new ResourceNotFoundException("com.friendlyNeighbours.data.models.Group not found.");
+            throw new ResourceNotFoundException("Group not found.");
         }
         List<BillSplit> pendingBills = new ArrayList<>();
         for (SharedExpense expense : group.getExpenses()) {
@@ -59,6 +59,6 @@ public class GroupAdmin extends Neighbor {
 
     @Override
     public String manageBills() {
-        return "com.friendlyNeighbours.data.models.GroupAdmin " + getName() + " managing and auditing group-wide bills.";
+        return "GroupAdmin " + getName() + " managing and auditing group-wide bills.";
     }
 }

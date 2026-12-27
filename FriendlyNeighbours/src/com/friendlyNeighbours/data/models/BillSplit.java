@@ -9,7 +9,7 @@ public class BillSplit {
 
     public BillSplit(int splitId, Neighbor neighbor, double amountOwed) {
         if (neighbor == null) {
-            throw new InvalidInputException("com.friendlyNeighbours.data.models.Neighbor cannot be null.");
+            throw new InvalidInputException("Neighbor cannot be null.");
         }
         if (amountOwed <= 0) {
             throw new InvalidAmountException("Amount owed must be greater than zero.");
