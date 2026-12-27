@@ -107,7 +107,7 @@ public class FriendlyNeighboursTest {
 
     @Test
     public void testThatAdminAndNeighborManageBillsDifferently() {
-        assertEquals("com.friendlyNeighbours.data.models.GroupAdmin Opzzy managing and auditing group-wide bills.", admin.manageBills());
-        assertEquals("com.friendlyNeighbours.data.models.Neighbor Opeyemi viewing personal bills.", neighborOne.manageBills());
+        assertEquals("GroupAdmin Opzzy managing and auditing group-wide bills.", admin.manageBills());
+        assertEquals("Neighbor Opeyemi viewing personal bills.", neighborOne.manageBills());
     }
 }
