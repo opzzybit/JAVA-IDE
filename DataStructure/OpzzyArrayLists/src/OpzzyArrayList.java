@@ -1,91 +1,87 @@
 public class OpzzyArrayList {
-    private static final int DEFAULT_CAPACITY = 10;
     private int[] elements;
     private int size;
+    private int numberOfElements;
 
-    public OpzzyArrayList() {
-        this.elements = new int[DEFAULT_CAPACITY];
-        this.size = 0;
-    }
-
-    public OpzzyArrayList(int initialCapacity) {
-        if (initialCapacity < 0) {
-            throw new IllegalArgumentException("Invalid capacity");
+    public OpzzyArrayList(int listSize) {
+        if (listSize <= 0) {
+            throw new IllegalArgumentException("List size must be greater than zero");
         }
-        this.elements = new int[initialCapacity];
-        this.size = 0;
+        this.elements = new int[listSize];
+        this.size = listSize;
+        this.numberOfElements = 0;
     }
 
     public OpzzyArrayList(int[] initialElements) {
         if (initialElements == null) {
-            throw new NullPointerException("Array cannot be null");
+            throw new IllegalArgumentException("Array cannot be null");
+        }
+        if (initialElements.length == 0) {
+            throw new IllegalArgumentException("Array cannot be empty");
         }
         this.elements = new int[initialElements.length];
         for (int index = 0; index < initialElements.length; index++) {
             this.elements[index] = initialElements[index];
         }
         this.size = initialElements.length;
-    }
-
-    private void grow(int minCapacity) {
-        int oldCapacity = elements.length;
-        int newCapacity = oldCapacity + (oldCapacity >> 1);
-        if (newCapacity < minCapacity) {
-            newCapacity = minCapacity;
-        }
-        int[] newArray = new int[newCapacity];
-        for (int index = 0; index < size; index++) {
-            newArray[index] = elements[index];
-        }
-        elements = newArray;
+        this.numberOfElements = initialElements.length;
     }
 
     public void ensureCapacity(int minCapacity) {
-        if (minCapacity > elements.length) {
-            grow(minCapacity);
+        if (minCapacity > size) {
+            int[] expandedArray = new int[minCapacity];
+            for (int index = 0; index < numberOfElements; index++) {
+                expandedArray[index] = elements[index];
+            }
+            elements = expandedArray;
+            size = minCapacity;
         }
     }
 
     public void trimToSize() {
-        if (size < elements.length) {
-            int[] trimmed = new int[size];
-            for (int index = 0; index < size; index++) {
-                trimmed[index] = elements[index];
+        if (numberOfElements < size) {
+            int[] trimmedArray = new int[numberOfElements];
+            for (int index = 0; index < numberOfElements; index++) {
+                trimmedArray[index] = elements[index];
             }
-            elements = trimmed;
+            elements = trimmedArray;
+            size = numberOfElements;
         }
     }
 
     public boolean add(int value) {
-        ensureCapacity(size + 1);
-        elements[size] = value;
-        size++;
-        return true;
+        if (numberOfElements < size) {
+            elements[numberOfElements] = value;
+            numberOfElements++;
+            return true;
+        } else {
+            throw new IllegalArgumentException("List overflow");
+        }
     }
 
     public void add(int index, int value) {
-        if (index < 0 || index > size) {
+        if (index < 0 || index > numberOfElements) {
             throw new IndexOutOfBoundsException("Index out of bounds");
         }
-        ensureCapacity(size + 1);
-        for (int moveElement = size; moveElement > index; moveElement--) {
-            elements[moveElement] = elements[moveElement - 1];
+        if (numberOfElements >= size) {
+            throw new IllegalArgumentException("List overflow");
+        }
+        for (int position = numberOfElements; position > index; position--) {
+            elements[position] = elements[position - 1];
         }
         elements[index] = value;
-        size++;
+        numberOfElements++;
     }
 
     public boolean addAll(int[] values) {
         if (values == null) {
-            throw new NullPointerException("Array cannot be null");
+            throw new IllegalArgumentException("Array cannot be null");
         }
         if (values.length == 0) {
             return false;
         }
-        ensureCapacity(size + values.length);
-        for (int indexValue = 0; indexValue < values.length; indexValue++) {
-            elements[size] = values[indexValue];
-            size++;
+        for (int index = 0; index < values.length; index++) {
+            add(values[index]);
         }
         return true;
     }
@@ -105,11 +101,11 @@ public class OpzzyArrayList {
     public int remove(int index) {
         checkIndex(index);
         int removedValue = elements[index];
-        for (int moveElement = index; moveElement < size - 1; moveElement++) {
-            elements[moveElement] = elements[moveElement + 1];
+        for (int position = index; position < numberOfElements - 1; position++) {
+            elements[position] = elements[position + 1];
         }
-        elements[size - 1] = 0;
-        size--;
+        elements[numberOfElements - 1] = 0;
+        numberOfElements--;
         return removedValue;
     }
 
@@ -123,10 +119,10 @@ public class OpzzyArrayList {
     }
 
     public void clear() {
-        for (int index = 0; index < size; index++) {
+        for (int index = 0; index < numberOfElements; index++) {
             elements[index] = 0;
         }
-        size = 0;
+        numberOfElements = 0;
     }
 
     public boolean contains(int value) {
@@ -134,7 +130,7 @@ public class OpzzyArrayList {
     }
 
     public int indexOf(int value) {
-        for (int index = 0; index < size; index++) {
+        for (int index = 0; index < numberOfElements; index++) {
             if (elements[index] == value) {
                 return index;
             }
@@ -143,7 +139,7 @@ public class OpzzyArrayList {
     }
 
     public int lastIndexOf(int value) {
-        for (int index = size - 1; index >= 0; index--) {
+        for (int index = numberOfElements - 1; index >= 0; index--) {
             if (elements[index] == value) {
                 return index;
             }
@@ -152,37 +148,41 @@ public class OpzzyArrayList {
     }
 
     public int[] toArray() {
-        int[] array = new int[size];
-        for (int index = 0; index < size; index++) {
-            array[index] = elements[index];
+        int[] resultArray = new int[numberOfElements];
+        for (int index = 0; index < numberOfElements; index++) {
+            resultArray[index] = elements[index];
         }
-        return array;
+        return resultArray;
     }
 
     public OpzzyArrayList subList(int fromIndex, int toIndex) {
-        if (fromIndex < 0 || toIndex > size) {
+        if (fromIndex < 0 || toIndex > numberOfElements) {
             throw new IndexOutOfBoundsException("Index out of bounds");
         }
         if (fromIndex > toIndex) {
             throw new IllegalArgumentException("Invalid range");
         }
-        OpzzyArrayList sub = new OpzzyArrayList(toIndex - fromIndex);
+        OpzzyArrayList slicedList = new OpzzyArrayList(toIndex - fromIndex);
         for (int index = fromIndex; index < toIndex; index++) {
-            sub.add(elements[index]);
+            slicedList.add(elements[index]);
         }
-        return sub;
+        return slicedList;
     }
 
     public int size() {
+        return numberOfElements;
+    }
+
+    public int getSize() {
         return size;
     }
 
     public boolean isEmpty() {
-        return size == 0;
+        return numberOfElements == 0;
     }
 
     private void checkIndex(int index) {
-        if (index < 0 || index >= size) {
+        if (index < 0 || index >= numberOfElements) {
             throw new IndexOutOfBoundsException("Index out of bounds");
         }
     }

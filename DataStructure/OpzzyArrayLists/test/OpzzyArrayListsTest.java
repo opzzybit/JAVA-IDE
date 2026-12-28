@@ -9,7 +9,7 @@ public class OpzzyArrayListsTest {
 
     @BeforeEach
     public void setUp() {
-        arrayList = new OpzzyArrayList();
+        arrayList = new OpzzyArrayList(10);
     }
 
     @Test
@@ -21,6 +21,7 @@ public class OpzzyArrayListsTest {
     public void testThatNewListStartsEmptyWithZeroSize() {
         assertTrue(arrayList.isEmpty());
         assertEquals(0, arrayList.size());
+        assertEquals(10, arrayList.getSize());
     }
 
     @Test
@@ -29,11 +30,18 @@ public class OpzzyArrayListsTest {
         assertNotNull(customList);
         assertTrue(customList.isEmpty());
         assertEquals(0, customList.size());
+        assertEquals(5, customList.getSize());
     }
 
     @Test
-    public void testThatNegativeInitialCapacityThrowsIllegalArgumentException() {
-        assertThrows(IllegalArgumentException.class, () -> new OpzzyArrayList(-1));
+    public void testThatInvalidInitialCapacityThrowsIllegalArgumentException() {
+        IllegalArgumentException negativeError = assertThrows(IllegalArgumentException.class, () -> new OpzzyArrayList(-1));
+        System.err.println(negativeError.getMessage());
+        assertEquals("List size must be greater than zero", negativeError.getMessage());
+
+        IllegalArgumentException zeroError = assertThrows(IllegalArgumentException.class, () -> new OpzzyArrayList(0));
+        System.err.println(zeroError.getMessage());
+        assertEquals("List size must be greater than zero", zeroError.getMessage());
     }
 
     @Test
@@ -49,8 +57,14 @@ public class OpzzyArrayListsTest {
     }
 
     @Test
-    public void testThatNullArrayInConstructorThrowsNullPointerException() {
-        assertThrows(NullPointerException.class, () -> new OpzzyArrayList(null));
+    public void testThatNullOrEmptyArrayInConstructorThrowsIllegalArgumentException() {
+        IllegalArgumentException nullError = assertThrows(IllegalArgumentException.class, () -> new OpzzyArrayList(null));
+        System.err.println(nullError.getMessage());
+        assertEquals("Array cannot be null", nullError.getMessage());
+
+        IllegalArgumentException emptyError = assertThrows(IllegalArgumentException.class, () -> new OpzzyArrayList(new int[]{}));
+        System.err.println(emptyError.getMessage());
+        assertEquals("Array cannot be empty", emptyError.getMessage());
     }
 
     @Test
@@ -67,14 +81,14 @@ public class OpzzyArrayListsTest {
     }
 
     @Test
-    public void testThatListGrowsAutomaticallyBeyondDefaultCapacity() {
-        for (int number = 1; number <= 15; number++) {
+    public void testThatAddingBeyondListCapacityThrowsIllegalArgumentException() {
+        for (int number = 1; number <= 10; number++) {
             arrayList.add(number * 10);
         }
 
-        assertEquals(15, arrayList.size());
-        assertEquals(10, arrayList.get(0));
-        assertEquals(150, arrayList.get(14));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> arrayList.add(110));
+        System.err.println(error.getMessage());
+        assertEquals("List overflow", error.getMessage());
     }
 
     @Test
@@ -92,8 +106,14 @@ public class OpzzyArrayListsTest {
     @Test
     public void testThatAddAtInvalidIndexThrowsIndexOutOfBoundsException() {
         arrayList.add(10);
-        assertThrows(IndexOutOfBoundsException.class, () -> arrayList.add(-1, 5));
-        assertThrows(IndexOutOfBoundsException.class, () -> arrayList.add(2, 5));
+
+        IndexOutOfBoundsException negativeError = assertThrows(IndexOutOfBoundsException.class, () -> arrayList.add(-1, 5));
+        System.err.println(negativeError.getMessage());
+        assertEquals("Index out of bounds", negativeError.getMessage());
+
+        IndexOutOfBoundsException outOfRangeError = assertThrows(IndexOutOfBoundsException.class, () -> arrayList.add(2, 5));
+        System.err.println(outOfRangeError.getMessage());
+        assertEquals("Index out of bounds", outOfRangeError.getMessage());
     }
 
     @Test
@@ -113,15 +133,23 @@ public class OpzzyArrayListsTest {
     }
 
     @Test
-    public void testThatAddAllWithNullArrayThrowsNullPointerException() {
-        assertThrows(NullPointerException.class, () -> arrayList.addAll(null));
+    public void testThatAddAllWithNullArrayThrowsIllegalArgumentException() {
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> arrayList.addAll(null));
+        System.err.println(error.getMessage());
+        assertEquals("Array cannot be null", error.getMessage());
     }
 
     @Test
     public void testThatGetWithInvalidIndexThrowsIndexOutOfBoundsException() {
         arrayList.add(10);
-        assertThrows(IndexOutOfBoundsException.class, () -> arrayList.get(-1));
-        assertThrows(IndexOutOfBoundsException.class, () -> arrayList.get(1));
+
+        IndexOutOfBoundsException negativeError = assertThrows(IndexOutOfBoundsException.class, () -> arrayList.get(-1));
+        System.err.println(negativeError.getMessage());
+        assertEquals("Index out of bounds", negativeError.getMessage());
+
+        IndexOutOfBoundsException outOfRangeError = assertThrows(IndexOutOfBoundsException.class, () -> arrayList.get(1));
+        System.err.println(outOfRangeError.getMessage());
+        assertEquals("Index out of bounds", outOfRangeError.getMessage());
     }
 
     @Test
@@ -136,7 +164,9 @@ public class OpzzyArrayListsTest {
 
     @Test
     public void testThatSetWithInvalidIndexThrowsIndexOutOfBoundsException() {
-        assertThrows(IndexOutOfBoundsException.class, () -> arrayList.set(0, 10));
+        IndexOutOfBoundsException error = assertThrows(IndexOutOfBoundsException.class, () -> arrayList.set(0, 10));
+        System.err.println(error.getMessage());
+        assertEquals("Index out of bounds", error.getMessage());
     }
 
     @Test
@@ -154,7 +184,9 @@ public class OpzzyArrayListsTest {
 
     @Test
     public void testThatRemoveWithInvalidIndexThrowsIndexOutOfBoundsException() {
-        assertThrows(IndexOutOfBoundsException.class, () -> arrayList.remove(0));
+        IndexOutOfBoundsException error = assertThrows(IndexOutOfBoundsException.class, () -> arrayList.remove(0));
+        System.err.println(error.getMessage());
+        assertEquals("Index out of bounds", error.getMessage());
     }
 
     @Test
@@ -238,19 +270,30 @@ public class OpzzyArrayListsTest {
         arrayList.add(10);
         arrayList.add(20);
 
-        assertThrows(IndexOutOfBoundsException.class, () -> arrayList.subList(-1, 1));
-        assertThrows(IndexOutOfBoundsException.class, () -> arrayList.subList(0, 5));
-        assertThrows(IllegalArgumentException.class, () -> arrayList.subList(2, 1));
+        IndexOutOfBoundsException negativeError = assertThrows(IndexOutOfBoundsException.class, () -> arrayList.subList(-1, 1));
+        System.err.println(negativeError.getMessage());
+        assertEquals("Index out of bounds", negativeError.getMessage());
+
+        IndexOutOfBoundsException outOfRangeError = assertThrows(IndexOutOfBoundsException.class, () -> arrayList.subList(0, 5));
+        System.err.println(outOfRangeError.getMessage());
+        assertEquals("Index out of bounds", outOfRangeError.getMessage());
+
+        IllegalArgumentException rangeError = assertThrows(IllegalArgumentException.class, () -> arrayList.subList(2, 1));
+        System.err.println(rangeError.getMessage());
+        assertEquals("Invalid range", rangeError.getMessage());
     }
 
     @Test
     public void testThatEnsureCapacityAndTrimToSizePreserveElements() {
         arrayList.ensureCapacity(25);
+        assertEquals(25, arrayList.getSize());
+
         arrayList.add(10);
         arrayList.add(20);
         arrayList.trimToSize();
 
         assertEquals(2, arrayList.size());
+        assertEquals(2, arrayList.getSize());
         assertArrayEquals(new int[]{10, 20}, arrayList.toArray());
     }
 }
