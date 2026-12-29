@@ -1,4 +1,4 @@
 package com.friendlyNeighbours.services;
 
-public class NeighbourServices {
+public class DeleteMe {
 }

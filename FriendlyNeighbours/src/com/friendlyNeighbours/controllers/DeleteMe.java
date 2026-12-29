@@ -1,4 +1,4 @@
 package com.friendlyNeighbours.controllers;
 
-public class NeighbourController {
+public class DeleteMe {
 }

@@ -1,4 +1,4 @@
 package com.friendlyNeighbours.data.repositories;
 
-public class NeighbourRepositories {
+public class DeleteMe {
 }
