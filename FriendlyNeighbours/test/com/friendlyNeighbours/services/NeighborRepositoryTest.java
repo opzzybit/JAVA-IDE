@@ -71,7 +71,9 @@ public class NeighborRepositoryTest {
 
     @Test
     public void testThatSavingNullNeighbor_ThrowsException() {
-        assertThrows(InvalidInputException.class, () -> neighborRepository.save(null));
+        InvalidInputException error = assertThrows(InvalidInputException.class, () -> neighborRepository.save(null));
+        System.err.println(error.getMessage());
+        assertEquals("Neighbor cannot be null", error.getMessage());
     }
 
     @Test
@@ -87,7 +89,9 @@ public class NeighborRepositoryTest {
 
     @Test
     public void testThatFindByIdWithMissingId_ThrowsException() {
-        assertThrows(ResourceNotFoundException.class, () -> neighborRepository.findById(999));
+        ResourceNotFoundException error = assertThrows(ResourceNotFoundException.class, () -> neighborRepository.findById(999));
+        System.err.println(error.getMessage());
+        assertEquals("Neighbor not found", error.getMessage());
     }
 
     @Test
@@ -100,12 +104,16 @@ public class NeighborRepositoryTest {
 
     @Test
     public void testThatFindByEmailWithNullEmail_ThrowsException() {
-        assertThrows(InvalidInputException.class, () -> neighborRepository.findByEmail(null));
+        InvalidInputException error = assertThrows(InvalidInputException.class, () -> neighborRepository.findByEmail(null));
+        System.err.println(error.getMessage());
+        assertEquals("Email address cannot be null", error.getMessage());
     }
 
     @Test
     public void testThatFindByEmailWithMissingEmail_ThrowsException() {
-        assertThrows(ResourceNotFoundException.class, () -> neighborRepository.findByEmail("missing@gmail.com"));
+        ResourceNotFoundException error = assertThrows(ResourceNotFoundException.class, () -> neighborRepository.findByEmail("Joseph@gmail.com"));
+        System.err.println(error.getMessage());
+        assertEquals("Neighbor not found", error.getMessage());
     }
 
     @Test
@@ -147,7 +155,9 @@ public class NeighborRepositoryTest {
         neighborRepository.save(firstNeighbor);
         neighborRepository.deleteById(101);
 
-        assertThrows(ResourceNotFoundException.class, () -> neighborRepository.deleteById(101));
+        ResourceNotFoundException error = assertThrows(ResourceNotFoundException.class, () -> neighborRepository.deleteById(101));
+        System.err.println(error.getMessage());
+        assertEquals("Neighbor not found", error.getMessage());
     }
 
     @Test
@@ -166,7 +176,9 @@ public class NeighborRepositoryTest {
 
     @Test
     public void testThatDeleteWithNullNeighbor_ThrowsException() {
-        assertThrows(InvalidInputException.class, () -> neighborRepository.delete(null));
+        InvalidInputException error = assertThrows(InvalidInputException.class, () -> neighborRepository.delete(null));
+        System.err.println(error.getMessage());
+        assertEquals("Neighbor cannot be null", error.getMessage());
     }
 
     @Test
@@ -174,7 +186,9 @@ public class NeighborRepositoryTest {
         neighborRepository.save(firstNeighbor);
         neighborRepository.delete(firstNeighbor);
 
-        assertThrows(ResourceNotFoundException.class, () -> neighborRepository.delete(firstNeighbor));
+        ResourceNotFoundException error = assertThrows(ResourceNotFoundException.class, () -> neighborRepository.delete(firstNeighbor));
+        System.err.println(error.getMessage());
+        assertEquals("Neighbor not found", error.getMessage());
     }
 
     @Test
